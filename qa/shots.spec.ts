@@ -104,6 +104,35 @@ test('M1 · scroll fits at 320px (open)', async ({ page }) => {
   if (overflow > 0) throw new Error(`overflow ${overflow}px`)
 })
 
+test('MA · art gallery (dev-only /?art)', async ({ page }) => {
+  mkdirSync(OUT, { recursive: true })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.setViewportSize({ width: 980, height: 1200 })
+  await page.goto('/?art')
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForSelector('[data-gallery-item]')
+  await page.waitForTimeout(600)
+  const ids = await page.$$eval('[data-gallery-item]', (els) =>
+    els.map((e) => e.getAttribute('data-gallery-item') as string),
+  )
+  for (const id of ids) {
+    await page.locator(`[data-gallery-item="${id}"]`).screenshot({ path: `${OUT}/art-${id}.png` })
+  }
+  if (errors.length) throw new Error(`console errors: ${errors.join(' | ')}`)
+})
+
+test('MA · hero + blessings with vector art in place', async ({ page }) => {
+  mkdirSync(OUT, { recursive: true })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(3600)
+  await page.screenshot({ path: `${OUT}/ma-hero.png` })
+  await toSection(page, 'blessings')
+  await page.screenshot({ path: `${OUT}/ma-blessings.png` })
+})
+
 test('no horizontal overflow at 320 / 390 / 440', async ({ page }) => {
   for (const width of [320, 390, 440]) {
     await page.setViewportSize({ width, height: 844 })

@@ -25,6 +25,7 @@ places are dummy values defined in `docs/06-content.md`.
 - `motion` (Framer Motion's current package, import from `motion/react`) for animation
 - `embla-carousel-react` for both carousels
 - `@supabase/supabase-js` for wishes + photo uploads (with a local mock fallback)
+- Art pipeline (dev deps): `@resvg/resvg-js`, `sharp`, `svgo`, `tsx` (see docs/10)
 - Google Fonts: **Cinzel**, **Cormorant Garamond**, **Tiro Devanagari Hindi**
 - No UI kits (no MUI/shadcn/Chakra). Everything is custom to match the reference.
 
@@ -47,9 +48,7 @@ Use the latest stable versions; check the installed version's docs before using 
 2. **Mobile-first at 390×844.** The site is a centered column (`max-width: 440px`) on a beige
    page. On desktop the column stays centered; the beige background fills the rest.
 3. **All copy comes from `src/content/wedding.ts`.** No hard-coded names/dates in components.
-4. **Artwork is swappable.** Every illustration is referenced through `src/content/assets.ts`.
-   Until real art exists, render the placeholder described in `docs/07-assets-and-ai-prompts.md`
-   (never leave a broken image).
+4. **Artwork is swappable and generated in-repo (MA).** Every illustration is referenced through `src/content/assets.ts` (`<Art name=…/>`). Art is original vector work in `src/art/` (conventions: skill `svg-illustrator`, plan: `docs/10-vector-art.md`); filter-heavy pieces are pre-rendered by `npm run art:build` to the exact doc 07 file names, animated parts stay inline SVG. A dropped raster or `src` always overrides the generated piece. Never leave a broken image (placeholders remain the last fallback).
 5. **Motion must feel soft and premium**: ease-out curves, no bouncy springs on text,
    respect `prefers-reduced-motion` everywhere.
 6. **Works without Supabase.** If `VITE_SUPABASE_URL` is empty, the data layer uses the
@@ -62,6 +61,7 @@ Use the latest stable versions; check the installed version's docs before using 
 - `npm run dev` — dev server (test on phone via `--host`)
 - `npm run build && npm run preview` — production check
 - `npm run lint` / `npm run typecheck`
+- `npm run art:build` — pre-render raster art (resvg + sharp + svgo) into `public/art/` + `src/art/built.json`; dev gallery at `/?art`
 - `npm run shots` — Playwright screenshots of every section at 390×844 into `qa/shots/` (set this up in Milestone 1)
 
 ## Project slash commands & agents

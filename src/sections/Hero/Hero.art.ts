@@ -23,6 +23,6 @@ export const hangingStrings: HangingString[] = [
   { left: 96.8, len: 138, period: 4.4, delay: -1.2 },
 ]
 
-export const BELL_W = 30
-export const BELL_H = 36
-export const MARIGOLD_W = 10
+export const BELL_W = 34
+export const BELL_H = 41
+export const MARIGOLD_W = 16

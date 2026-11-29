@@ -3,6 +3,7 @@
  * To wire real art: set `src` (or drop the file named in `file` into public/art/ and run /swap-assets).
  * While `src` is missing, <Art> renders a soft placeholder in the `tint` colours.
  */
+import built from '../art/built.json'
 
 export type PlaceholderShape =
   'corner' | 'edge' | 'row' | 'full' | 'object' | 'string' | 'frame' | 'bell'
@@ -161,7 +162,11 @@ export function resolveArt(name: AnyArtKey): { key: ArtKey; entry: ArtEntry; ali
   return { key, entry, alias }
 }
 
-/** Public URL for an entry: explicit `src`, else undefined (→ placeholder). */
+/**
+ * Raster URL for an entry. Precedence: explicit `src` (manual swap) → WebP built by `npm run art:build`
+ * (listed in src/art/built.json) → undefined (→ inline vector piece, else soft placeholder).
+ */
 export function artSrc(entry: ArtEntry): string | undefined {
-  return entry.src
+  if (entry.src) return entry.src
+  return (built.files as string[]).includes(entry.file) ? `/art/${entry.file}` : undefined
 }

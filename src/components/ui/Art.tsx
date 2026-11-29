@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
-import { resolveArt, type AnyArtKey } from '../../content/assets'
+import { artSrc, resolveArt, type AnyArtKey } from '../../content/assets'
+import { vectorPieces } from '../../art/registry'
 
 /** Dashed placeholder outlines + key labels: dev only, and only when the URL has ?outlines. */
 const showOutlines =
@@ -11,13 +12,15 @@ interface ArtProps {
   style?: CSSProperties
   flip?: boolean
   alt?: string
+  /** extra props for inline vector pieces (e.g. { length: 120 } for strings/latkans) */
+  pieceProps?: Record<string, unknown>
 }
 
 /**
  * Renders art from assets.ts. With no `src` yet it draws a soft blurred-blob placeholder
  * in the entry's tint colours (never a broken image). Dev builds add a dashed outline + label.
  */
-export function Art({ name, className = '', style, flip, alt = '' }: ArtProps) {
+export function Art({ name, className = '', style, flip, alt = '', pieceProps }: ArtProps) {
   const { key, entry, alias } = resolveArt(name)
   const [w, h] = entry.size
   const flipped = flip ?? alias?.flip
@@ -32,15 +35,30 @@ export function Art({ name, className = '', style, flip, alt = '' }: ArtProps) {
     ...style,
   }
 
-  if (entry.src) {
+  const src = artSrc(entry)
+  if (src) {
     return (
       <img
-        src={entry.src}
+        src={src}
         alt={alt}
         aria-hidden={alt ? undefined : true}
         draggable={false}
         className={`block select-none ${className}`}
         style={base}
+      />
+    )
+  }
+
+  // Original inline vector art (animated parts: bells, marigold strings, latkans).
+  const Vector = vectorPieces[key]
+  if (Vector) {
+    const { aspectRatio: _ratio, ...vectorStyle } = base
+    void _ratio
+    return (
+      <Vector
+        {...pieceProps}
+        className={`block ${className}`}
+        style={{ overflow: 'visible', ...vectorStyle }}
       />
     )
   }

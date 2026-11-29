@@ -115,10 +115,10 @@
 /* ---- Motion (docs/04): CSS keyframes for always-on, transform/opacity-only effects ---- */
 @keyframes sway {
   from {
-    transform: rotate(-3deg);
+    transform: rotate(calc(var(--sway-a, 3deg) * -1));
   }
   to {
-    transform: rotate(3deg);
+    transform: rotate(var(--sway-a, 3deg));
   }
 }
 @keyframes float {

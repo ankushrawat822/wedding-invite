@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { wedding } from './content/wedding'
 import { Hero } from './sections/Hero/Hero'
 import { ScrollInvite } from './sections/ScrollInvite/ScrollInvite'
@@ -11,10 +11,24 @@ import { SharePhotos } from './sections/SharePhotos/SharePhotos'
 import { Rsvp } from './sections/Rsvp/Rsvp'
 import { Venue } from './sections/Venue/Venue'
 
+// Dev-only art gallery (/?art). `import.meta.env.DEV` is false in production, so this chunk (and the
+// reference images it imports) is dropped from the build.
+const ArtGallery = import.meta.env.DEV
+  ? lazy(() => import('./dev/ArtGallery').then((m) => ({ default: m.ArtGallery })))
+  : null
+
 export default function App() {
   useEffect(() => {
     document.title = wedding.documentTitle
   }, [])
+
+  if (ArtGallery && new URLSearchParams(window.location.search).has('art')) {
+    return (
+      <Suspense fallback={null}>
+        <ArtGallery />
+      </Suspense>
+    )
+  }
 
   return (
     <main className="column flex flex-col gap-3.5 pb-6 pt-3">

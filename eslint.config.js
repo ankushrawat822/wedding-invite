@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'qa/shots', 'test-results', 'playwright-report'] },
+  { ignores: ['dist', 'qa/shots', 'qa/.results', 'test-results', 'playwright-report', '.cache'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
@@ -16,4 +16,5 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  { files: ['src/art/**/*.{ts,tsx}'], rules: { 'react-refresh/only-export-components': 'off' } },
 )

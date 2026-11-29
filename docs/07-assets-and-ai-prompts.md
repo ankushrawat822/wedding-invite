@@ -1,5 +1,12 @@
 # 07 · Assets & AI Image Prompts
 
+> **UPDATE (milestone MA):** artwork is now **generated in this repo as original vector art** (see `docs/10-vector-art.md`,
+> `.claude/skills/svg-illustrator/SKILL.md`). Filter-heavy pieces are pre-rendered by `npm run art:build` to the exact file names
+> below in `public/art/` (committed); animated parts (bells, marigold strings, latkans, scroll rods, monogram) are inline SVG
+> React components. **Asset keys, file names and sizes in the table below are unchanged and still the contract**, so any piece can be
+> replaced later by a raster/AI image: drop the file in `public/art/` (or set `src` in `assets.ts`) and it wins over the generated one
+> (`src` → built WebP → inline vector → placeholder). The AI prompts below remain valid as an optional route for replacements.
+
 The reference site's illustrations belong to its designer and **must not be copied or traced**. We create our own
 artwork in the same *genre* (hand-painted Indian wedding watercolour) with AI image tools. Claude Code can't
 generate raster art. It builds the site with **placeholders** and wires real files in once they're dropped into
