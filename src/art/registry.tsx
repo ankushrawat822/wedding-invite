@@ -3,6 +3,7 @@ import type { ArtKey } from '../content/assets'
 import { BeadLatkan } from './pieces/BeadLatkan'
 import { BrassBell } from './pieces/BrassBell'
 import { BlossomVineYellow } from './pieces/BlossomVineYellow'
+import { GaneshaLotus } from './pieces/GaneshaLotus'
 import { LaburnumVine } from './pieces/LaburnumVine'
 import { LotusRow } from './pieces/LotusRow'
 import { PeonyClusterA } from './pieces/PeonyClusterA'
@@ -29,6 +30,7 @@ export interface RasterPiece {
 
 /** Filter-heavy pieces: pre-rendered to public/art/<file>.webp by `npm run art:build`. */
 export const rasterPieces: RasterPiece[] = [
+  { key: 'hero.ganesha', Component: GaneshaLotus },
   { key: 'florals.lotusRow', Component: LotusRow },
   { key: 'florals.peonyTopLeft', Component: PeonyClusterA },
   { key: 'florals.peonyBottomRight', Component: PeonyClusterB },

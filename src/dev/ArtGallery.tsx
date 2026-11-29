@@ -154,6 +154,17 @@ export function ArtGallery() {
       </p>
 
       <Item
+        id="ganesha"
+        title="Ganesha on a pink lotus (WebP 900×900) — hero"
+        notes="Four arms (goad, noose, abhaya blessing palm, modak), tiered jewelled crown, green prabhavali, serene downcast eyes, trunk curling to his left, whole + broken tusk, sacred thread, dhoti, padmasana on a lotus."
+        ours={
+          <Art name="hero.ganesha" alt="Lord Ganesha seated on a lotus" className="w-[420px]" />
+        }
+      >
+        <RefCrop frame="01-hero-ganesha-initial" x={205} y={305} w={310} h={385} width={330} />
+      </Item>
+
+      <Item
         id="peony-solo"
         title="Peony · side-view frilled, embroidered (hero bloom)"
         notes="Calyx → back fan → mid petals → open cup with ochre stamens → front frilled petals; dark rim, dotted stitch line, radiating satin-stitch veins."
