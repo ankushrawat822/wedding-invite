@@ -30,6 +30,7 @@
 │  │  ├─ motion.ts         # easing/duration tokens, shared variants
 │  │  ├─ calendar.ts       # Google Calendar URL + .ics builder (IST timezone, VALARM -P1D)
 │  │  ├─ maps.ts           # Google Maps URL builder
+│  │  ├─ audioFocus.ts     # video-sound ↔ background-music coordination (hero video, MusicToggle)
 │  │  ├─ graphemes.ts      # Intl.Segmenter helper for Devanagari typewriter
 │  │  ├─ compressImage.ts
 │  │  └─ data/

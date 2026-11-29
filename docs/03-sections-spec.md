@@ -28,9 +28,27 @@ Layers, back to front:
 4. **Mantra text** (centre-top, ~56px from top): "ॐ श्री गणेशाय नमः" (17px, Tiro Devanagari).
    Under it the 2-line shloka (14px, line-height 1.6):
    "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।" / "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥". Both **type in**.
-5. **Ganesha on a pink lotus** (`art.hero.ganesha`), centred, ~58% card width, top at ~24% card height.
-6. **Bottom scene** (`art.hero.palaceScene`): white Rajput chhatri domes (right), two peacocks (one on a dome
-   ledge, one lower-right on the ground), banana/palm foliage across the full bottom ~38% of the card.
+5. **Ganesha on a pink lotus** (`art.hero.ganesha`, original art, 900×900): **in flow** directly under the shloka, centred,
+   **~60% of the card width** (floats, M3). Traditional iconography: four arms (goad, noose, abhaya blessing palm, modak), tiered jewelled
+   crown, green prabhavali, **Ekadanta — his right tusk (viewer's left) is the broken one**, serene downcast eyes, padmasana on a lotus.
+6. **Video slot** (NEW — not in the reference; owner addition) directly **below Ganesha**: `<HeroVideo>`, **78% of the card width**, aspect
+   from `hero.video.aspectRatio` (default 16:9). Frame = cream inner mat (6px) + thin antique-gold gradient border (1.5px) + soft shadow;
+   silhouette `'rounded'` (default, 12px radius) or `'arch'` (soft Mughal arch top) via `hero.video.frame`.
+   - **No `src` → placeholder poster:** cream→sage radial wash, thin inset gold line, gold play circle, italic caption
+     "A little glimpse of our story" (`hero.video.caption`). Purely decorative (`role="img"`, no tab stop).
+   - **With `src`** (local `public/video/*.mp4` or an external URL): `<video muted loop playsInline preload="metadata" poster>`;
+     **autoplays when ≥50% in view, pauses when out of view or the tab is hidden**; poster shows until it plays. Tap the video to
+     pause/play (`userPaused` stops auto-resume). A 32px round **speaker button** sits bottom-right of the media. **Unmuting pauses the
+     background music; muting / pausing / scrolling away resumes it** (`lib/audioFocus.ts` → MusicToggle subscribes in M7).
+   - **Reduced motion:** no autoplay; a gold play button is shown and the guest taps to play.
+   - Dev preview without editing content: `/?videoSrc=/video/x.mp4` (stripped from production).
+7. **Bottom scene** (`art.hero.palaceScene`, 1080×700): ivory chhatri domes with gilded finials (right), a perched peacock on the dome
+   shoulder, a second peacock on the ground (lower centre), palms + banana leaves across the **full width**, fading softly at the top. It is
+   rendered `w-[118%]` anchored to the card bottom and **sits partly behind / below the video** (the video is above it in z-order).
+
+**Layout rule:** order top → bottom is mantra + shloka → Ganesha → video → scene. Everything must fit on the first screen at 390×844 and
+nothing may overflow at 320px (Playwright test "hero: mantra → Ganesha → video → scene fits"). The card grows (min-height, not height) on
+very short screens and the scene stays pinned to the bottom behind the content.
 
 No buttons. No scroll hint (the reference has none).
 

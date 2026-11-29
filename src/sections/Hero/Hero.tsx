@@ -5,10 +5,12 @@ import { useInView } from '../../hooks/useInView'
 import { wedding } from '../../content/wedding'
 import { HangingStrings } from './parts/HangingStrings'
 import { HeroText } from './parts/HeroText'
+import { HeroVideo } from './parts/HeroVideo'
 
 /**
- * S1 · Ganesha invocation. Layers back→front: bg, arch frame, ganesha (floats), palace scene,
- * hanging marigold strings + bells (sway), mantra/shloka text.
+ * S1 · Ganesha invocation. Order top → bottom: mantra + shloka → Ganesha (floats) → video slot →
+ * palace/peacock scene (sits partly behind/below the video). Layers back→front: bg, arch frame,
+ * palace scene, hanging marigold strings + bells (sway), content.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -30,12 +32,15 @@ export function Hero() {
         className="absolute inset-0 h-full w-full"
         style={{ aspectRatio: 'auto' }}
       />
-      <Art name="hero.palaceScene" className="absolute inset-x-0 bottom-0 w-full" />
-      <div className="float absolute left-1/2 top-[31%] w-[56%] -translate-x-1/2">
-        <Art name="hero.ganesha" alt={wedding.hero.ganeshaAlt} className="w-full" />
-      </div>
+      <Art name="hero.palaceScene" className="absolute -left-[9%] bottom-0 w-[118%] max-w-none" />
       <HangingStrings />
-      <HeroText />
+      <div className="relative z-10 flex min-h-[inherit] flex-col items-center pb-7">
+        <HeroText />
+        <div className="float mt-1.5 w-[66%]">
+          <Art name="hero.ganesha" alt={wedding.hero.ganeshaAlt} className="w-full" />
+        </div>
+        <HeroVideo className="mt-0.5 w-[70%] min-[360px]:w-[78%]" />
+      </div>
     </SectionCard>
   )
 }

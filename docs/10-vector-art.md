@@ -39,3 +39,12 @@ Items the fidelity-reviewer still rated "needs work" after batch B. The owner ap
 | Yellow vine saturation / density | Racemes are too dense and saturated (lemon) and the blossoms too bright/uniform; aim for a softer painterly yellow (~#d9c84a) and muted roses. |
 | Laburnum even spacing | Reads as a ladder of evenly spaced blossom + leaf pairs; vary spacing (~90–160 units) with ±8° rotation and clumping. |
 | Family / RSVP placement → **M2** | Layouts for S4 and S9 are still M0 stubs (family cluster B scale/crop, RSVP cluster A/C placement and opacity); handled when those sections are built in M2. Also fix the "UMAID BHAWAN" title overlapping the venue vine (smaller clamp / wrap). |
+
+### Added after batch C (reviewer "needs work", deferred to M7)
+| Item | Detail |
+|---|---|
+| Hero background wash | Still a smooth gradient with soft blobs; raise damask/blotch opacity (~0.10 → ~0.18) and add 4–6% paper grain for a denser textured floral-leaf damask. |
+| Arch frame | Thin and low-contrast; stroke ~2.5px in ~#CDBB86, ornate cartouche corners, and carry the arch across the full top. |
+| Peacocks | Flat vector shapes next to the reference's painterly birds; add feather detail, barring and shading. |
+| Hero at 320 | Video frame still covers most of the dome/peacock scene; narrow to ~62% and raise the scene ~40px so the domes clear the frame. |
+| Video frame border | Gradient border slightly glossier than the rest of the art; flatten a little. |

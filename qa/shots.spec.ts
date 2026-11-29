@@ -133,6 +133,47 @@ test('MA · hero + blessings with vector art in place', async ({ page }) => {
   await page.screenshot({ path: `${OUT}/ma-blessings.png` })
 })
 
+test('hero: mantra → Ganesha → video → scene fits at 390x844 and 320x568, nothing overflows', async ({
+  page,
+}) => {
+  mkdirSync(OUT, { recursive: true })
+  for (const [w, h, name] of [
+    [390, 844, 'hero-390'],
+    [320, 568, 'hero-320'],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: h })
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(3600)
+    const m = await page.evaluate(() => {
+      const card = document.querySelector('section[data-section="hero"]')!.getBoundingClientRect()
+      const q = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+      const title = q('#hero-title')
+      const gan = q('[data-art="hero.ganesha"], img[alt*="Ganesha"]')
+      const vid = q('[data-hero-video]')
+      return {
+        cardH: card.height,
+        titleBottom: title.bottom - card.top,
+        ganTop: gan.top - card.top,
+        ganBottom: gan.bottom - card.top,
+        vidTop: vid.top - card.top,
+        vidBottom: vid.bottom - card.top,
+        vidLeft: vid.left - card.left,
+        vidRight: card.right - vid.right,
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+      }
+    })
+    if (m.overflowX > 0) throw new Error(`${name}: overflow ${m.overflowX}px`)
+    if (!(m.titleBottom <= m.ganTop + 4 && m.ganBottom <= m.vidTop + 12))
+      throw new Error(`${name}: order broken ${JSON.stringify(m)}`)
+    if (m.vidLeft < 0 || m.vidRight < 0) throw new Error(`${name}: video outside card`)
+    if (w === 390 && m.vidBottom > h - 28 + 4)
+      throw new Error(`${name}: video not on first screen ${JSON.stringify(m)}`)
+    console.log(name, JSON.stringify(m))
+    await page.screenshot({ path: `${OUT}/${name}.png` })
+  }
+})
+
 test('no horizontal overflow at 320 / 390 / 440', async ({ page }) => {
   for (const width of [320, 390, 440]) {
     await page.setViewportSize({ width, height: 844 })
@@ -155,4 +196,113 @@ test('display headings fit their box at 320px', async ({ page }) => {
       .map((el) => `${el.textContent} (${el.scrollWidth} > ${el.clientWidth})`),
   )
   if (bad.length) throw new Error(`Display text overflows at 320px: ${bad.join('; ')}`)
+})
+
+/** Records a short synthetic WebM in the browser (no ffmpeg needed) and serves it at /video/test.webm. */
+async function serveTestVideo(page: Page) {
+  await page.goto('/?x=1')
+  const b64 = await page.evaluate(async () => {
+    const c = document.createElement('canvas')
+    c.width = 320
+    c.height = 180
+    const g = c.getContext('2d')!
+    const stream = c.captureStream(30)
+    const rec = new MediaRecorder(stream, { mimeType: 'video/webm' })
+    const chunks: Blob[] = []
+    rec.ondataavailable = (e) => chunks.push(e.data)
+    rec.start()
+    let n = 0
+    const iv = setInterval(() => {
+      g.fillStyle = `hsl(${(n * 12) % 360} 60% 60%)`
+      g.fillRect(0, 0, 320, 180)
+      n++
+    }, 33)
+    await new Promise((r) => setTimeout(r, 1500))
+    clearInterval(iv)
+    await new Promise<void>((r) => {
+      rec.onstop = () => r()
+      rec.stop()
+    })
+    const buf = await new Blob(chunks, { type: 'video/webm' }).arrayBuffer()
+    let s = ''
+    new Uint8Array(buf).forEach((v) => (s += String.fromCharCode(v)))
+    return btoa(s)
+  })
+  const body = Buffer.from(b64, 'base64')
+  await page.route(
+    (url) => url.pathname === '/video/test.webm',
+    (route) =>
+      route.fulfill({ body, contentType: 'video/webm', headers: { 'Accept-Ranges': 'none' } }),
+  )
+}
+
+test('hero video: autoplays muted in view, pauses out of view, sound toggle, play button', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await serveTestVideo(page)
+  await page.goto('/?videoSrc=/video/test.webm')
+  await page.evaluate(() => document.fonts.ready)
+  const vid = page.locator('[data-hero-video] video')
+  await vid.waitFor()
+  const attrs = await vid.evaluate((v: HTMLVideoElement) => ({
+    muted: v.muted,
+    loop: v.loop,
+    playsInline: v.playsInline,
+    preload: v.preload,
+  }))
+  if (!attrs.muted || !attrs.loop || !attrs.playsInline || attrs.preload !== 'metadata')
+    throw new Error(`bad video attrs ${JSON.stringify(attrs)}`)
+
+  // in view → autoplays
+  await page.waitForFunction(() => {
+    const v = document.querySelector('[data-hero-video] video') as HTMLVideoElement
+    return v && !v.paused
+  })
+  await page.screenshot({ path: `${OUT}/hero-video-playing.png` })
+
+  // sound toggle: unmute then mute
+  const speaker = page.getByRole('button', { name: /unmute video/i })
+  await speaker.click()
+  if (await vid.evaluate((v: HTMLVideoElement) => v.muted)) throw new Error('did not unmute')
+  await page.getByRole('button', { name: /^mute video/i }).click()
+  if (!(await vid.evaluate((v: HTMLVideoElement) => v.muted))) throw new Error('did not mute')
+
+  // scrolled out of view → paused
+  await toSection(page, 'venue')
+  await page.waitForFunction(
+    () => (document.querySelector('[data-hero-video] video') as HTMLVideoElement).paused,
+  )
+  // back in view → plays again
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForFunction(
+    () => !(document.querySelector('[data-hero-video] video') as HTMLVideoElement).paused,
+  )
+  if (errors.length) throw new Error(`errors: ${errors.join(' | ')}`)
+})
+
+test('hero video: reduced motion does not autoplay and shows the play button', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+    isMobile: true,
+    hasTouch: true,
+  })
+  const page = await ctx.newPage()
+  await serveTestVideo(page)
+  await page.goto('/?videoSrc=/video/test.webm')
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(1500)
+  const paused = await page
+    .locator('[data-hero-video] video')
+    .evaluate((v: HTMLVideoElement) => v.paused)
+  if (!paused) throw new Error('video autoplayed under reduced motion')
+  await page.getByRole('button', { name: /play video/i }).click()
+  await page.waitForFunction(
+    () => !(document.querySelector('[data-hero-video] video') as HTMLVideoElement).paused,
+  )
+  await ctx.close()
 })

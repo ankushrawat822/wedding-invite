@@ -3,7 +3,10 @@
     "blossom-vine-laburnum.webp",
     "blossom-vine-yellow.webp",
     "ganesha-lotus.webp",
+    "hero-arch-frame.webp",
+    "hero-bg.webp",
     "lotus-row.webp",
+    "palace-peacock-scene.webp",
     "peony-cluster-a.webp",
     "peony-cluster-b.webp",
     "peony-cluster-c.webp"
@@ -15,6 +18,9 @@
     "peony-cluster-c.webp": 60516,
     "blossom-vine-yellow.webp": 90162,
     "blossom-vine-laburnum.webp": 91686,
-    "ganesha-lotus.webp": 57540
+    "ganesha-lotus.webp": 57664,
+    "hero-bg.webp": 21884,
+    "hero-arch-frame.webp": 47984,
+    "palace-peacock-scene.webp": 212338
   }
 }

@@ -254,13 +254,13 @@ export function Trunk({ id }: { id: string }) {
   return (
     <g>
       <path
-        d="M205 120C196 128 193 138 198 150C202 132 208 126 214 124Z"
+        d="M205 120C198 125 195 131 197 137L200 134L202 140L205 133L208 138C210 132 211 127 214 124Z"
         fill={C.ivory}
         stroke="#C8B890"
         strokeWidth={0.8}
       />
       <path
-        d="M245 120C252 126 254 132 252 140C248 132 244 128 240 126Z"
+        d="M245 120C254 126 259 138 256 153C252 140 247 131 240 126Z"
         fill={C.ivory}
         stroke="#C8B890"
         strokeWidth={0.8}

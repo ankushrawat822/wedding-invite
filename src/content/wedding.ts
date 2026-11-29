@@ -172,6 +172,23 @@ export const wedding = {
     mantra: 'ॐ श्री गणेशाय नमः',
     shloka: ['वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।', 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'],
     ganeshaAlt: 'Lord Ganesha seated on a lotus',
+    /**
+     * Video slot below Ganesha. Empty `src` shows an intentional placeholder poster.
+     * `src` may be a local file in public/video/ (e.g. '/video/story.mp4') or an external URL.
+     */
+    video: {
+      src: '',
+      poster: '',
+      /** CSS aspect-ratio of the video (16:9 default) */
+      aspectRatio: '16 / 9',
+      caption: 'A little glimpse of our story',
+      playLabel: 'Play video',
+      pauseLabel: 'Pause video',
+      muteLabel: 'Mute video',
+      unmuteLabel: 'Unmute video',
+      /** frame silhouette: 'rounded' (default) or 'arch' (soft Mughal arch top) */
+      frame: 'rounded' as 'rounded' | 'arch',
+    },
   },
 
   scroll: {

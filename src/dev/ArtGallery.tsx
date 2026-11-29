@@ -17,6 +17,7 @@ import {
 import { BrassBell } from '../art/pieces/BrassBell'
 import { MarigoldString } from '../art/pieces/MarigoldString'
 import { BeadLatkan } from '../art/pieces/BeadLatkan'
+import { HeroVideo } from '../sections/Hero/parts/HeroVideo'
 
 /** Dev-only /?art — every art piece beside the reference-frame crop it should match in style. */
 const frames = import.meta.glob('../../reference/frames/*.jpg', {
@@ -154,9 +155,65 @@ export function ArtGallery() {
       </p>
 
       <Item
+        id="video-frame"
+        title="Hero video frame · rounded vs soft Mughal arch (placeholder poster)"
+        notes="Cream mat, thin antique-gold border, soft shadow; gold play circle + italic caption. Config: wedding.hero.video.frame = 'rounded' | 'arch'."
+        ours={
+          <div className="flex flex-wrap items-start gap-6">
+            <div>
+              <p className="mb-1 text-[10px] uppercase tracking-[0.25em] text-gold">
+                rounded (default)
+              </p>
+              <HeroVideo shape="rounded" className="w-[300px]" />
+            </div>
+            <div>
+              <p className="mb-1 text-[10px] uppercase tracking-[0.25em] text-gold">arch</p>
+              <HeroVideo shape="arch" className="w-[300px]" />
+            </div>
+          </div>
+        }
+      >
+        <p className="max-w-[200px] text-[12px] italic text-ink-soft">
+          New element (not in the reference video): sits between Ganesha and the palace scene on the
+          hero.
+        </p>
+      </Item>
+
+      <Item
+        id="hero-palace"
+        title="Palace + peacocks + banana/palm scene (WebP 1080×700)"
+        notes="Ivory chhatri domes with gilded finials, perched + ground peacock, palms and banana leaves across the full width, fading at the top."
+        ours={<Art name="hero.palaceScene" className="w-[420px]" />}
+      >
+        <RefCrop frame="03-hero-shloka-complete" x={62} y={670} w={596} h={395} width={420} />
+      </Item>
+
+      <Item
+        id="hero-bg-frame"
+        title="Hero background wash + arch frame (WebP 1080×2340, opaque + overlay)"
+        notes="Mint/sage watercolour wash with faint blush damask; thin cream scalloped Mughal arch with filigree in the top corners."
+        ours={
+          <div className="relative h-[560px] w-[258px] overflow-hidden rounded-[10px]">
+            <Art
+              name="hero.bg"
+              className="absolute inset-0 h-full w-full"
+              style={{ aspectRatio: 'auto' }}
+            />
+            <Art
+              name="hero.frame"
+              className="absolute inset-0 h-full w-full"
+              style={{ aspectRatio: 'auto' }}
+            />
+          </div>
+        }
+      >
+        <RefCrop frame="03-hero-shloka-complete" x={62} y={12} w={596} h={1050} width={300} />
+      </Item>
+
+      <Item
         id="ganesha"
         title="Ganesha on a pink lotus (WebP 900×900) — hero"
-        notes="Four arms (goad, noose, abhaya blessing palm, modak), tiered jewelled crown, green prabhavali, serene downcast eyes, trunk curling to his left, whole + broken tusk, sacred thread, dhoti, padmasana on a lotus."
+        notes="Four arms (goad, noose, abhaya blessing palm, modak), tiered jewelled crown, green prabhavali, serene downcast eyes, trunk curling to his left, Ekadanta (his right tusk — viewer left — broken) + whole left tusk, sacred thread, dhoti, padmasana on a lotus."
         ours={
           <Art name="hero.ganesha" alt="Lord Ganesha seated on a lotus" className="w-[420px]" />
         }
