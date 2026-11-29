@@ -2,6 +2,11 @@
   "files": [
     "blossom-vine-laburnum.webp",
     "blossom-vine-yellow.webp",
+    "brass-still-life.webp",
+    "event-haldi.webp",
+    "event-mehndi.webp",
+    "event-sangeet.webp",
+    "event-shubh-vivah.webp",
     "ganesha-lotus.webp",
     "hero-arch-frame.webp",
     "hero-bg.webp",
@@ -21,6 +26,11 @@
     "ganesha-lotus.webp": 57664,
     "hero-bg.webp": 21884,
     "hero-arch-frame.webp": 47984,
-    "palace-peacock-scene.webp": 212338
+    "palace-peacock-scene.webp": 212338,
+    "event-mehndi.webp": 60098,
+    "event-sangeet.webp": 56932,
+    "event-haldi.webp": 72490,
+    "event-shubh-vivah.webp": 110900,
+    "brass-still-life.webp": 117832
   }
 }

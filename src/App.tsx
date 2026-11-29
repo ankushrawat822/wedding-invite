@@ -13,6 +13,10 @@ import { Venue } from './sections/Venue/Venue'
 
 // Dev-only art gallery (/?art). `import.meta.env.DEV` is false in production, so this chunk (and the
 // reference images it imports) is dropped from the build.
+const OgImage = import.meta.env.DEV
+  ? lazy(() => import('./dev/OgImage').then((m) => ({ default: m.OgImage })))
+  : null
+
 const ArtGallery = import.meta.env.DEV
   ? lazy(() => import('./dev/ArtGallery').then((m) => ({ default: m.ArtGallery })))
   : null
@@ -21,6 +25,14 @@ export default function App() {
   useEffect(() => {
     document.title = wedding.documentTitle
   }, [])
+
+  if (OgImage && new URLSearchParams(window.location.search).has('og')) {
+    return (
+      <Suspense fallback={null}>
+        <OgImage />
+      </Suspense>
+    )
+  }
 
   if (ArtGallery && new URLSearchParams(window.location.search).has('art')) {
     return (

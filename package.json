@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "shots": "playwright test qa/shots.spec.ts",
-    "art:build": "tsx scripts/art-build.tsx"
+    "art:build": "tsx scripts/art-build.tsx",
+    "og:build": "playwright test qa/og.spec.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

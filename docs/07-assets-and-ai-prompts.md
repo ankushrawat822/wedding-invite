@@ -50,7 +50,7 @@ generate raster art. It builds the site with **placeholders** and wires real fil
 | events.sangeet | `event-sangeet.webp` | 1080×1920 | no | S5 | ″ |
 | events.haldi | `event-haldi.webp` | 1080×1920 | no | S5 | ″ |
 | events.shubhVivah | `event-shubh-vivah.webp` | 1080×1920 | no | S5 | ″ |
-| og | `/og-image.jpg` | 1200×630 | no | meta | Hero art + names (compose in Canva/Figma) |
+| og | `/og-image.jpg` | 1200×630 | no | meta | Generated: `npm run og:build` (dev page /?og: hero art + names/date from wedding.ts) |
 | photos | `/photos/prewedding/*.jpg` | ~1600 long edge | no | S6 | Couple's real photos |
 | audio | `/audio/theme.mp3` | 128kbps, 1–3 min loop | – | Music | Royalty-free (YouTube Audio Library, Pixabay Music, Uppbeat) |
 

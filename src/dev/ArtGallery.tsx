@@ -18,6 +18,8 @@ import { BrassBell } from '../art/pieces/BrassBell'
 import { MarigoldString } from '../art/pieces/MarigoldString'
 import { BeadLatkan } from '../art/pieces/BeadLatkan'
 import { HeroVideo } from '../sections/Hero/parts/HeroVideo'
+import { EventCard } from '../sections/Celebrations/parts/EventCard'
+import { wedding } from '../content/wedding'
 
 /** Dev-only /?art — every art piece beside the reference-frame crop it should match in style. */
 const frames = import.meta.glob('../../reference/frames/*.jpg', {
@@ -153,6 +155,89 @@ export function ArtGallery() {
           placeholder outlines
         </a>
       </p>
+
+      <Item
+        id="event-cards"
+        title="The 4 event cards · art + live HTML text (WebP 1080×1920 each)"
+        notes="Mehndi greens · Sangeet jewel tones · Haldi yellow & white · Shubh Vivah royal pastels. Text is real HTML from wedding.ts over the art's empty zone (never baked in)."
+        ours={
+          <div className="grid grid-cols-4 gap-3">
+            {wedding.celebrations.events.map((ev) => (
+              <EventCard key={ev.id} event={ev} className="w-[178px]" />
+            ))}
+          </div>
+        }
+      >
+        <div className="grid grid-cols-4 gap-3">
+          <RefCrop
+            frame="15-celebrations-mehndi-active"
+            x={166}
+            y={0}
+            w={418}
+            h={742}
+            width={178}
+          />
+          <RefCrop
+            frame="16-celebrations-sangeet-active"
+            x={190}
+            y={0}
+            w={418}
+            h={742}
+            width={178}
+          />
+          <RefCrop
+            frame="17-celebrations-haldi-shubhvivah"
+            x={76}
+            y={0}
+            w={412}
+            h={742}
+            width={178}
+          />
+          <RefCrop
+            frame="18-celebrations-shubhvivah-active"
+            x={218}
+            y={0}
+            w={418}
+            h={742}
+            width={178}
+          />
+        </div>
+      </Item>
+
+      <Item
+        id="still-life"
+        title="Brass still life (WebP 1080×700) — Venue + Shubh Vivah card"
+        notes="Carved wooden stools, potted plants, brass elephant, lamp, urli, hydrangeas."
+        ours={<Art name="decor.stillLife" className="w-[420px]" />}
+      >
+        <RefCrop
+          frame="18-celebrations-shubhvivah-active"
+          x={218}
+          y={470}
+          w={418}
+          h={272}
+          width={420}
+        />
+      </Item>
+
+      <Item
+        id="og-image"
+        title="og-image (1200×630 JPG) — WhatsApp / social link preview"
+        notes="Built by npm run og:build from the dev page /?og (live text from wedding.ts + hero art)."
+        ours={
+          <img
+            src="/og-image.jpg"
+            alt="og-image"
+            width={520}
+            height={273}
+            className="rounded-md shadow"
+          />
+        }
+      >
+        <p className="max-w-[200px] text-[12px] italic text-ink-soft">
+          No reference frame: composed from the hero art (Ganesha, peonies) per the brief.
+        </p>
+      </Item>
 
       <Item
         id="video-frame"

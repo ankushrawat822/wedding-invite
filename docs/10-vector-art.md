@@ -48,3 +48,19 @@ Items the fidelity-reviewer still rated "needs work" after batch B. The owner ap
 | Peacocks | Flat vector shapes next to the reference's painterly birds; add feather detail, barring and shading. |
 | Hero at 320 | Video frame still covers most of the dome/peacock scene; narrow to ~62% and raise the scene ~40px so the domes clear the frame. |
 | Video frame border | Gradient border slightly glossier than the rest of the art; flatten a little. |
+
+## Batch D notes (event cards, still life, og-image)
+- **Event cards** (`src/art/pieces/events/EventCards.tsx`) are opaque 540×960 art with **no text baked in**; live text is `src/sections/Celebrations/parts/EventCard.tsx`
+  (reused by the M3 carousel), sized in container-query units so it scales with the card. Text zones (art stays empty there): Mehndi left 5–65% / top 22%; Sangeet right 36–96% / top 15%;
+  Haldi left 6–74% / top 17%; Shubh Vivah right 33–98% / top 14%. A Playwright test checks the text fits at 192px (320px phones) and 240px (390px phones).
+- **Brass still life** (`StillLifeGroup`) is shared: pre-rendered as `brass-still-life.webp` for the Venue section and embedded (scaled 1.2×) in the Shubh Vivah card.
+- **og-image:** `npm run og:build` screenshots the dev page `/?og` (live text from `wedding.ts`) into `public/og-image.jpg` (1200×630). Re-run it after changing names/dates.
+  `index.html` meta (og/twitter) is filled by the `og-meta` Vite plugin from `wedding.ts` + **`VITE_SITE_URL`** (must be an absolute https URL in Vercel, or previews won't show the image).
+
+### Added after batch D (reviewer "needs work", deferred to M7)
+| Item | Detail |
+|---|---|
+| Mehndi card | Right-edge vine is thin and uniform; widen the band toward the bottom (~30% → ~40% of card width), add 6–8 leaf/bud clusters and one large peony near 85% height. |
+| Sangeet card | Gramophone horn and table read small/pale; scale up ~1.4×, deepen the cream horn, and thicken the left-edge blossom spray (dense pink clusters down the whole left side). |
+| Brass still life | Elephant and stool legs still look crude (barrel-like); needs sculpted legs. Left/right edges are now feathered (done); consider also a soft bottom ground shadow. |
+| Haldi / Shubh Vivah | Rated close match. Optional: Shubh Vivah bottom scene a touch flat and bead chains thin. |

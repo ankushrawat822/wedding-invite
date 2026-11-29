@@ -5,6 +5,8 @@ import { BrassBell } from './pieces/BrassBell'
 import { BlossomVineYellow } from './pieces/BlossomVineYellow'
 import { ArchFrame } from './pieces/ArchFrame'
 import { GaneshaLotus } from './pieces/GaneshaLotus'
+import { EventHaldi, EventMehndi, EventShubhVivah, EventSangeet } from './pieces/events/EventCards'
+import { StillLife } from './pieces/StillLife'
 import { HeroBg } from './pieces/HeroBg'
 import { PalaceScene } from './pieces/PalaceScene'
 import { LaburnumVine } from './pieces/LaburnumVine'
@@ -34,6 +36,11 @@ export interface RasterPiece {
 /** Filter-heavy pieces: pre-rendered to public/art/<file>.webp by `npm run art:build`. */
 export const rasterPieces: RasterPiece[] = [
   { key: 'hero.bg', Component: HeroBg },
+  { key: 'events.mehndi', Component: EventMehndi },
+  { key: 'events.sangeet', Component: EventSangeet },
+  { key: 'events.haldi', Component: EventHaldi },
+  { key: 'events.shubhVivah', Component: EventShubhVivah },
+  { key: 'decor.stillLife', Component: StillLife },
   { key: 'hero.frame', Component: ArchFrame },
   { key: 'hero.palaceScene', Component: PalaceScene },
   { key: 'hero.ganesha', Component: GaneshaLotus },

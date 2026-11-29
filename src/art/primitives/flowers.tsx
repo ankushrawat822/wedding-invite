@@ -172,7 +172,7 @@ export function Leaf({
 
 /* ------------------------------------------------------------------ peony */
 
-export type PeonyTone = 'pink' | 'crimson' | 'blush'
+export type PeonyTone = 'pink' | 'crimson' | 'blush' | 'yellow'
 
 const peonyTones: Record<PeonyTone, [Trio, Trio, Trio, Trio]> = {
   pink: [
@@ -180,6 +180,12 @@ const peonyTones: Record<PeonyTone, [Trio, Trio, Trio, Trio]> = {
     ['#8E2450', '#D98BA8', '#F3CFDA'],
     [pal.pinkDeep, '#EDB8C8', '#FBE6EA'],
     [pal.pinkMid, '#F8D4DA', '#FFF4F2'],
+  ],
+  yellow: [
+    ['#B8860B', '#E8B820', '#F6DE6A'],
+    ['#C99A10', '#F0C830', '#FAE88A'],
+    ['#D9AE20', '#F6D850', '#FDF2B0'],
+    ['#E8C23A', '#FAE680', '#FFFBE0'],
   ],
   crimson: [
     ['#6E1B38', pal.crimson, pal.pinkMid],

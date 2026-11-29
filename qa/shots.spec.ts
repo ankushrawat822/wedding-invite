@@ -306,3 +306,39 @@ test('hero video: reduced motion does not autoplay and shows the play button', a
   )
   await ctx.close()
 })
+
+test('MA · event card live text fits its card at the 320px card width (192px) and at 390 (240px)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 980, height: 1200 })
+  await page.goto('/?art')
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForSelector('article[aria-label]')
+  for (const width of [192, 240]) {
+    const bad = await page.evaluate((w) => {
+      const out: string[] = []
+      document.querySelectorAll<HTMLElement>('article[aria-label]').forEach((card) => {
+        card.style.width = `${w}px`
+        const cr = card.getBoundingClientRect()
+        const zone = card.querySelector<HTMLElement>('div.absolute')!
+        const zr = zone.getBoundingClientRect()
+        const name = card.getAttribute('aria-label')
+        if (zr.right > cr.right + 0.5 || zr.left < cr.left - 0.5)
+          out.push(`${name}@${w}: text zone outside card`)
+        if (zr.bottom > cr.top + cr.height * 0.72)
+          out.push(
+            `${name}@${w}: text runs into the art area (bottom ${(((zr.bottom - cr.top) / cr.height) * 100).toFixed(0)}%)`,
+          )
+        zone.querySelectorAll<HTMLElement>('*').forEach((el) => {
+          const r = el.getBoundingClientRect()
+          if (r.width && (r.right > zr.right + 1 || r.left < zr.left - 1))
+            out.push(
+              `${name}@${w}: <${el.tagName.toLowerCase()}> "${(el.textContent ?? '').slice(0, 24)}" overflows its zone`,
+            )
+        })
+      })
+      return out
+    }, width)
+    if (bad.length) throw new Error(bad.join('\n'))
+  }
+})
