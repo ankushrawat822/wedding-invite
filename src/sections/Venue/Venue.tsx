@@ -11,7 +11,7 @@ export function Venue() {
   const { venue } = wedding
   return (
     <SectionCard name="venue" labelledBy="venue-title">
-      <Art name="florals.vineRight" className="absolute right-0 top-0 w-[28%]" />
+      <Art name="florals.vineRight" className="absolute right-0 top-0 w-[34%]" />
       <Art name="decor.stillLife" className="absolute inset-x-0 bottom-0 w-full" />
       <div className="relative z-10 flex flex-col items-center px-7 pt-[24%] text-center">
         <Eyebrow>{venue.eyebrow}</Eyebrow>

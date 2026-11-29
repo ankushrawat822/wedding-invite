@@ -2,7 +2,12 @@ import type { ComponentType } from 'react'
 import type { ArtKey } from '../content/assets'
 import { BeadLatkan } from './pieces/BeadLatkan'
 import { BrassBell } from './pieces/BrassBell'
+import { BlossomVineYellow } from './pieces/BlossomVineYellow'
+import { LaburnumVine } from './pieces/LaburnumVine'
 import { LotusRow } from './pieces/LotusRow'
+import { PeonyClusterA } from './pieces/PeonyClusterA'
+import { PeonyClusterB } from './pieces/PeonyClusterB'
+import { PeonyClusterC } from './pieces/PeonyClusterC'
 import { MarigoldString } from './pieces/MarigoldString'
 import type { VectorProps } from './pieces/types'
 
@@ -23,4 +28,11 @@ export interface RasterPiece {
 }
 
 /** Filter-heavy pieces: pre-rendered to public/art/<file>.webp by `npm run art:build`. */
-export const rasterPieces: RasterPiece[] = [{ key: 'florals.lotusRow', Component: LotusRow }]
+export const rasterPieces: RasterPiece[] = [
+  { key: 'florals.lotusRow', Component: LotusRow },
+  { key: 'florals.peonyTopLeft', Component: PeonyClusterA },
+  { key: 'florals.peonyBottomRight', Component: PeonyClusterB },
+  { key: 'florals.peonyLeft', Component: PeonyClusterC },
+  { key: 'florals.vineTopLeft', Component: BlossomVineYellow },
+  { key: 'florals.vineRight', Component: LaburnumVine },
+]

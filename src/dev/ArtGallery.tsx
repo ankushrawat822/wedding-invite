@@ -7,6 +7,8 @@ import {
   Lotus,
   Marigold,
   Peony,
+  PeonyBud,
+  PeonySide,
   Rose,
   Sprig,
   WatercolorDefs,
@@ -115,6 +117,24 @@ function PrimitivesSheet() {
   )
 }
 
+/** The hero bloom on its own, large, in all three tones (with the watercolour edge filter). */
+function PeonySolo() {
+  const id = useUid('solo')
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width={660} height={300}>
+      <defs>
+        <WatercolorDefs id={id} width={660} height={300} scale={2.6} />
+      </defs>
+      <g filter={`url(#${id}-edge)`}>
+        <PeonySide x={105} y={270} size={120} seed={3} tone="mauve" rotate={-6} />
+        <PeonySide x={330} y={270} size={120} seed={5} tone="crimson" rotate={4} />
+        <PeonySide x={545} y={270} size={100} seed={8} tone="blush" rotate={8} />
+        <PeonyBud x={625} y={120} size={18} seed={2} tone="mauve" />
+      </g>
+    </svg>
+  )
+}
+
 export function ArtGallery() {
   return (
     <main className="mx-auto max-w-[900px] px-4 py-6">
@@ -132,6 +152,60 @@ export function ArtGallery() {
           placeholder outlines
         </a>
       </p>
+
+      <Item
+        id="peony-solo"
+        title="Peony · side-view frilled, embroidered (hero bloom)"
+        notes="Calyx → back fan → mid petals → open cup with ochre stamens → front frilled petals; dark rim, dotted stitch line, radiating satin-stitch veins."
+        ours={<PeonySolo />}
+      >
+        <RefCrop frame="06-scroll-tap-ripple" x={60} y={55} w={330} h={175} width={330} />
+      </Item>
+
+      <Item
+        id="peony-cluster-a"
+        title="Peony cluster A · top-left corner (WebP 900×700)"
+        notes="Two side-view peonies bleeding off the corner, parrot-feather plume, gold-olive sprigs flowing down-right."
+        ours={<Art name="florals.peonyTopLeft" className="w-[420px]" />}
+      >
+        <RefCrop frame="09-scroll-open-settled" x={62} y={55} w={330} h={175} width={420} />
+      </Item>
+
+      <Item
+        id="peony-cluster-b"
+        title="Peony cluster B · bottom-right corner (WebP 1000×1100)"
+        notes="Big low bloom, second bloom + bud rising up the right edge, sprigs fanning left."
+        ours={<Art name="florals.peonyBottomRight" className="w-[330px]" />}
+      >
+        <RefCrop frame="09-scroll-open-settled" x={300} y={740} w={360} h={390} width={330} />
+      </Item>
+
+      <Item
+        id="peony-cluster-c"
+        title="Peony cluster C · left edge (WebP 700×1000)"
+        notes="Soft blush + mauve peonies, rose and bud with sage leaves."
+        ours={<Art name="florals.peonyLeft" className="w-[240px]" />}
+      >
+        <RefCrop frame="30-venue" x={60} y={740} w={330} h={380} width={240} />
+      </Item>
+
+      <Item
+        id="vine-yellow"
+        title="Blossom vine · top-left (WebP 600×1200)"
+        notes="Slender branch, thin leaves, pink/coral cherry blossoms, drooping yellow racemes."
+        ours={<Art name="florals.vineTopLeft" className="w-[230px]" />}
+      >
+        <RefCrop frame="13-family-invitation" x={62} y={385} w={230} h={420} width={230} />
+      </Item>
+
+      <Item
+        id="vine-laburnum"
+        title="Laburnum vine · right edge (WebP 520×1500)"
+        notes="Willowy leaves, pink/white blossoms, long yellow racemes at different heights."
+        ours={<Art name="florals.vineRight" className="w-[200px]" />}
+      >
+        <RefCrop frame="30-venue" x={455} y={55} w={205} h={470} width={200} />
+      </Item>
 
       <Item
         id="primitives"

@@ -40,7 +40,7 @@ export function ScrollInvite() {
 
   return (
     <SectionCard name="scroll-invite">
-      <Art name="florals.peonyTopLeft" className="absolute -left-2 -top-1 w-[55%]" />
+      <Art name="florals.peonyTopLeft" className="absolute -left-2 -top-1 w-[62%]" />
       <Art name="florals.peonyBottomRight" className="absolute -bottom-2 -right-3 w-[70%]" />
       <div className="relative z-10 pt-[calc(min(100svh-28px,860px)*0.27)]">
         <UnrollScroll

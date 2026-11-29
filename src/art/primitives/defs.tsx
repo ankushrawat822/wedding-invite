@@ -168,22 +168,41 @@ export function PaperGrain({
 }
 
 /** Three-stop vertical gradient, base (bottom) → tip (top), in the petal's own bounding box. */
+/**
+ * Three-stop vertical gradient, base (bottom) → tip (top), in the petal's own bounding box.
+ * `bands` turns it into 3 near-flat tonal bands (like satin-stitch thread colour changes).
+ */
 export function PetalGradient({
   id,
   base,
   mid,
   tip,
+  bands = false,
 }: {
   id: string
   base: string
   mid: string
   tip: string
+  bands?: boolean
 }) {
   return (
     <linearGradient id={id} x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stopColor={base} />
-      <stop offset=".55" stopColor={mid} />
-      <stop offset="1" stopColor={tip} />
+      {bands ? (
+        <>
+          <stop offset="0" stopColor={base} />
+          <stop offset=".34" stopColor={base} />
+          <stop offset=".46" stopColor={mid} />
+          <stop offset=".66" stopColor={mid} />
+          <stop offset=".78" stopColor={tip} />
+          <stop offset="1" stopColor={tip} />
+        </>
+      ) : (
+        <>
+          <stop offset="0" stopColor={base} />
+          <stop offset=".55" stopColor={mid} />
+          <stop offset="1" stopColor={tip} />
+        </>
+      )}
     </linearGradient>
   )
 }

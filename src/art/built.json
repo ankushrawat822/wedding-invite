@@ -1,6 +1,18 @@
 {
-  "files": ["lotus-row.webp"],
+  "files": [
+    "blossom-vine-laburnum.webp",
+    "blossom-vine-yellow.webp",
+    "lotus-row.webp",
+    "peony-cluster-a.webp",
+    "peony-cluster-b.webp",
+    "peony-cluster-c.webp"
+  ],
   "bytes": {
-    "lotus-row.webp": 32962
+    "lotus-row.webp": 32962,
+    "peony-cluster-a.webp": 80446,
+    "peony-cluster-b.webp": 67002,
+    "peony-cluster-c.webp": 60516,
+    "blossom-vine-yellow.webp": 90162,
+    "blossom-vine-laburnum.webp": 91686
   }
 }

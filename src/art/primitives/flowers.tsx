@@ -19,28 +19,36 @@ type Trio = [string, string, string]
 
 /* ------------------------------------------------------------------ petal rings */
 
-interface RingOpts {
+export interface RingOpts {
   r: Rng
   count: number
   startDeg: number
+  /** explicit petal angles (deg from "up"); overrides count/startDeg spacing */
+  angles?: number[]
   jitterDeg?: number
   spec: PetalSpec
   fill: string
   rim: string
   rimOpacity?: number
+  /** rim stroke width (default 0.7; the side-view peony uses ~1.5 for the heavy stitched outline) */
+  rimWidth?: number
   hatch?: { color: string; count: number; opacity?: number }
   lenJitter?: number
   /** outline sample count (use ~22 for scalloped petals) */
   n?: number
   /** embroidered dotted stitching along the petal rim */
   dotted?: boolean
+  /** lighter highlight strokes through the middle of each petal (gives a satin sheen) */
+  light?: string
 }
 
 /** A ring of petals radiating from the flower centre (each petal drawn in its own rotated space). */
-function ring(o: RingOpts): ReactElement[] {
+export function ring(o: RingOpts): ReactElement[] {
   const out: ReactElement[] = []
-  for (let i = 0; i < o.count; i++) {
-    const ang = o.startDeg + (i * 360) / o.count + o.r.gauss() * (o.jitterDeg ?? 4)
+  const total = o.angles ? o.angles.length : o.count
+  for (let i = 0; i < total; i++) {
+    const base = o.angles ? o.angles[i]! : o.startDeg + (i * 360) / o.count
+    const ang = base + o.r.gauss() * (o.jitterDeg ?? 4)
     const k = 1 + o.r.gauss() * (o.lenJitter ?? 0.04)
     const spec: PetalSpec = {
       ...o.spec,
@@ -55,7 +63,7 @@ function ring(o: RingOpts): ReactElement[] {
           d={d}
           fill={o.fill}
           stroke={o.rim}
-          strokeWidth={0.7}
+          strokeWidth={o.rimWidth ?? 0.7}
           strokeOpacity={o.rimOpacity ?? 0.5}
           strokeLinejoin="round"
         />
@@ -69,6 +77,17 @@ function ring(o: RingOpts): ReactElement[] {
             strokeDasharray="0.01 2.5"
             strokeLinecap="round"
             transform="scale(0.93)"
+          />
+        )}
+        {o.light && (
+          <Hatch
+            spec={spec}
+            count={4}
+            color={o.light}
+            opacity={0.2}
+            width={0.7}
+            from={0.22}
+            to={0.78}
           />
         )}
         {o.hatch && (
