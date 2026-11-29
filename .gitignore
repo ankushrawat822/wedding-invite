@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+.env.production
+qa/shots
+test-results
+playwright-report
+*.log
+.DS_Store
+qa/.results

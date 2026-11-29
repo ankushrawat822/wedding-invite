@@ -1,0 +1,6 @@
+dist
+node_modules
+qa/shots
+reference
+docs
+*.md

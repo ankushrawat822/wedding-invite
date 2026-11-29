@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #e4d6bc;
+  --color-page-deep: #d9c9aa;
+  --color-paper: #faf7e8;
+  --color-paper-2: #f7f3e0;
+  --color-paper-line: #e6dec4;
+  --color-field: #fffdf5;
+  --color-ink: #33321f;
+  --color-ink-soft: #5b5742;
+  --color-ink-muted: #8c8770;
+  --color-gold: #9c8a5a;
+  --color-gold-bright: #c9a45c;
+  --color-dot: #cdbf9f;
+  --color-rod-dark: #6e4f1f;
+  --color-rod-mid: #b8893e;
+  --color-rod-light: #e9c77e;
+  --color-petal-1: #c8324f;
+  --color-petal-2: #d9506a;
+  --color-petal-3: #e8a2b2;
+  --color-petal-4: #f4ccd5;
+  --color-tilak: #c9483a;
+  --color-success: #3e8e5a;
+  --color-success-ink: #3b5a3a;
+  --color-error: #a2453a;
+  --color-lightbox: #343c2f;
+  --color-hero-mint-1: #dcead6;
+  --color-hero-mint-2: #eef1dd;
+
+  /* Single switch for the heading face: swap to "Cinzel Decorative" if the owner picks it. */
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-deva: 'Tiro Devanagari Hindi', serif;
+
+  --shadow-card: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px -12px rgba(60, 45, 20, 0.28);
+  --radius-card: 14px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-feature-settings: 'onum' 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Centered phone-width column. */
+.column {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-inline: 12px;
+}
+
+/* Cream card surface with subtle paper grain (3-4% multiply noise). */
+.paper {
+  position: relative;
+  background: var(--color-paper);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.card-min-h {
+  min-height: min(calc(100svh - 28px), 860px);
+}
+
+.pressable {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 120ms var(--ease-out);
+}
+.pressable:active {
+  transform: scale(0.985);
+}
