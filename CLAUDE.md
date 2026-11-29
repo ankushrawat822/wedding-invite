@@ -35,7 +35,7 @@ Use the latest stable versions; check the installed version's docs before using 
   event detail sheet, "See all wishes", Supabase.
 - No tap ripple (it's the recorder's touch indicator); subtle `:active` states only.
 - Nothing may overflow at 320px (use `clamp()`, allow wrapping).
-- Heading font (Cinzel vs Cinzel Decorative) is decided by the owner after the M0 side-by-side; don't switch without asking.
+- Heading font is **Cinzel Decorative** (display names, titles, ordinals); body/eyebrows are Cormorant Garamond. If a title overflows at 320px, shrink its `clamp()` size, never change the font.
 - Detailed changes are recorded in docs 02, 03 (incl. alias table), 04, 05, 07.
 
 ## Golden rules

@@ -57,7 +57,7 @@ Load from Google Fonts with `display=swap` and preconnect.
 
 **Ligature note:** the reference heading font shows linked "TH" and "OO" ligatures (THE, SHOOT,
 KAPOOR). Cinzel doesn't have these. The frames look like **Cinzel Decorative** (swash capitals, mixed-case input).
-**Owner decision:** in M0 render Cinzel vs Cinzel Decorative side by side (`/fonts.html`, plus a screenshot) for the display names,
+**DECIDED (owner, after the M0 comparison): Cinzel Decorative** for display names, section titles, ordinals and RSVP; Cormorant Garamond for body text and eyebrows. If a title overflows at 320px, shrink its `clamp()` size, never switch fonts. (Original note follows.) In M0 render Cinzel vs Cinzel Decorative side by side (`/fonts.html`, plus a screenshot) for the display names,
 section titles and ordinals, and let the owner choose **before** it is applied. Until then use Cinzel via a single `--font-display`
 token so the switch is one line. Don't fake ligatures.
 **Numerals:** the reference shows old-style figures ("2027", "21st") in Cormorant. Verify in M0; if the loaded Cormorant shows lining

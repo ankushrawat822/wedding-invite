@@ -14,9 +14,9 @@ npm run build && npm run preview
 |---|---|
 | `npm run typecheck` / `npm run lint` | TypeScript (strict) and ESLint |
 | `npm run test` | Vitest (utils) |
-| `npm run shots` | Playwright: 390×844 screenshot per section into `qa/shots/`, a 320/390/440 overflow check and the font comparison |
+| `npm run shots` | Playwright: 390×844 screenshot per section into `qa/shots/`, a 320/390/440 overflow check and a 320px display-heading fit check |
 
-Dev-only URLs: `/?fonts` (Cinzel vs Cinzel Decorative), `/?outlines` (dashed outlines + labels on art placeholders).
+Dev-only URLs: `/?outlines` (dashed outlines + labels on art placeholders).
 
 ## Content & art
 - All copy/data: `src/content/wedding.ts` (mirrors `docs/06-content.md`).

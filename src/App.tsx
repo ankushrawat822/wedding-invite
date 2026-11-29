@@ -10,16 +10,11 @@ import { Wishes } from './sections/Wishes/Wishes'
 import { SharePhotos } from './sections/SharePhotos/SharePhotos'
 import { Rsvp } from './sections/Rsvp/Rsvp'
 import { Venue } from './sections/Venue/Venue'
-import { FontCompare } from './dev/FontCompare'
 
 export default function App() {
   useEffect(() => {
     document.title = wedding.documentTitle
   }, [])
-
-  if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('fonts')) {
-    return <FontCompare />
-  }
 
   return (
     <main className="column flex flex-col gap-3.5 pb-6 pt-3">

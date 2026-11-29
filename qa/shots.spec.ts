@@ -38,10 +38,14 @@ test('no horizontal overflow at 320 / 390 / 440', async ({ page }) => {
   }
 })
 
-test('font comparison page', async ({ page }) => {
-  mkdirSync(OUT, { recursive: true })
-  await page.goto('/?fonts')
-  await page.waitForTimeout(1500)
+test('display headings fit their box at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: `${OUT}/fonts-compare.png`, fullPage: true })
+  const bad = await page.$$eval('.font-display', (els) =>
+    els
+      .filter((el) => el.scrollWidth > el.clientWidth + 1)
+      .map((el) => `${el.textContent} (${el.scrollWidth} > ${el.clientWidth})`),
+  )
+  if (bad.length) throw new Error(`Display text overflows at 320px: ${bad.join('; ')}`)
 })

@@ -28,8 +28,8 @@
   --color-hero-mint-1: #dcead6;
   --color-hero-mint-2: #eef1dd;
 
-  /* Single switch for the heading face: swap to "Cinzel Decorative" if the owner picks it. */
-  --font-display: 'Cinzel', 'Times New Roman', serif;
+  /* Heading face (owner chose Cinzel Decorative): display names, section titles, ordinals. */
+  --font-display: 'Cinzel Decorative', 'Cinzel', 'Times New Roman', serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
   --font-deva: 'Tiro Devanagari Hindi', serif;
 
