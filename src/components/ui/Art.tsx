@@ -47,6 +47,55 @@ export function Art({ name, className = '', style, flip, alt = '' }: ArtProps) {
 
   const [a, b = a, c = b] = entry.placeholder.tint
   const shape = entry.placeholder.shape
+
+  // Hanging garland / bead string: crisp repeating beads (a blur would make it vanish at ~10px wide).
+  if (shape === 'string') {
+    return (
+      <div
+        aria-hidden
+        data-art={key}
+        className={className}
+        style={{
+          ...base,
+          borderRadius: 6,
+          backgroundImage: `radial-gradient(circle at 50% 50%, ${a} 0 38%, transparent 40%), linear-gradient(${b}, ${c})`,
+          backgroundSize: '100% 9px, 100% 100%',
+          backgroundBlendMode: 'normal',
+          opacity: 0.9,
+        }}
+      />
+    )
+  }
+
+  // Brass temple bell silhouette (crisp, so the hanging strings read as bells even before real art).
+  if (shape === 'bell') {
+    return (
+      <div
+        aria-hidden
+        data-art={key}
+        className={className}
+        style={{
+          ...base,
+          backgroundImage: `linear-gradient(100deg, ${c}, ${b} 45%, ${a} 100%)`,
+          clipPath: 'polygon(38% 0, 62% 0, 66% 8%, 80% 55%, 100% 100%, 0 100%, 20% 55%, 34% 8%)',
+          opacity: 0.95,
+        }}
+      />
+    )
+  }
+
+  // Thin inset arch outline (placeholder for the hero frame).
+  if (shape === 'frame') {
+    return (
+      <div aria-hidden data-art={key} className={className} style={base}>
+        <div
+          className="absolute inset-[10px] rounded-t-[44%_9%] border-2 border-b-0"
+          style={{ borderColor: `${a}CC` }}
+        />
+      </div>
+    )
+  }
+
   const blobs =
     shape === 'full'
       ? `radial-gradient(ellipse at 50% 30%, ${a} 0%, ${b} 55%, ${c} 100%)`

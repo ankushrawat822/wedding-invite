@@ -4,7 +4,8 @@
  * While `src` is missing, <Art> renders a soft placeholder in the `tint` colours.
  */
 
-export type PlaceholderShape = 'corner' | 'edge' | 'row' | 'full' | 'object'
+export type PlaceholderShape =
+  'corner' | 'edge' | 'row' | 'full' | 'object' | 'string' | 'frame' | 'bell'
 
 export interface ArtEntry {
   /** File name expected in public/art/ */
@@ -30,17 +31,17 @@ export const art = {
     frame: {
       file: 'hero-arch-frame.webp',
       size: [1080, 2340],
-      placeholder: { shape: 'full', tint: ['#FAF7E8'] },
+      placeholder: { shape: 'frame', tint: ['#FAF7E8'] },
     },
     marigold: {
       file: 'marigold-string.webp',
       size: [160, 900],
-      placeholder: { shape: 'edge', tint: ['#E8821E', '#E8C21E', '#C8324F'] },
+      placeholder: { shape: 'string', tint: ['#E8821E', '#E8C21E', '#C8324F'] },
     },
     bell: {
       file: 'brass-bell.webp',
       size: [220, 420],
-      placeholder: { shape: 'object', tint: gold },
+      placeholder: { shape: 'bell', tint: gold },
     },
     ganesha: {
       file: 'ganesha-lotus.webp',
@@ -49,7 +50,7 @@ export const art = {
     },
     palaceScene: {
       file: 'palace-peacock-scene.webp',
-      size: [1080, 1100],
+      size: [1080, 700],
       placeholder: { shape: 'row', tint: [...green, '#E8E4D0'] },
     },
   },
@@ -89,7 +90,7 @@ export const art = {
     latkan: {
       file: 'bead-latkan.webp',
       size: [120, 1000],
-      placeholder: { shape: 'edge', tint: gold },
+      placeholder: { shape: 'string', tint: gold },
     },
     stillLife: {
       file: 'brass-still-life.webp',

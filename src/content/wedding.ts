@@ -181,6 +181,7 @@ export const wedding = {
     dateHint: 'Tap the date to add it to your calendar',
     venueShort: 'Umaid Bhawan Palace, Jodhpur',
     closedHint: 'Tap the scroll to open',
+    openedAnnouncement: 'Invitation opened',
     calendarOptions: { google: 'Google Calendar', ics: 'Apple or Outlook calendar' },
   },
 

@@ -30,7 +30,7 @@ generate raster art. It builds the site with **placeholders** and wires real fil
 | hero.marigold | `marigold-string.webp` | 160×900 | yes | S1 | Reused ×6 (3 per side), different heights; longest on the outer edge |
 | hero.bell | `brass-bell.webp` | 220×420 | yes | S1 | Reused ×6, one hanging from the end of each marigold string; length varies via CSS |
 | hero.ganesha | `ganesha-lotus.webp` | 900×900 | yes | S1 | Centre |
-| hero.palaceScene | `palace-peacock-scene.webp` | 1080×1100 | yes | S1 | Bottom, full width |
+| hero.palaceScene | `palace-peacock-scene.webp` | 1080×700 | yes | S1 | Bottom, full width |
 | florals.peonyTopLeft | `peony-cluster-a.webp` | 900×700 | yes | S2, S7 (mirrored in S8/S9 via CSS `scaleX(-1)`) | Top corner |
 | florals.peonyBottomRight | `peony-cluster-b.webp` | 1000×1100 | yes | S2, S4 (scaled) | Bottom-right |
 | florals.vineTopLeft | `blossom-vine-yellow.webp` | 600×1200 | yes | S4 | Top-left, trailing down |
