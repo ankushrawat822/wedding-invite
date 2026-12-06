@@ -400,3 +400,184 @@ test('M2 · venue maps link, rsvp tel links, reveal animation (and reduced motio
     throw new Error(`reduced motion still moves: ${tf}`)
   await ctx.close()
 })
+
+test('M3 · celebrations carousel: geometry, sync, arrows/dots, swipe, keyboard', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await toSection(page, 'celebrations')
+  await page.waitForTimeout(1600)
+  await page.screenshot({ path: `${OUT}/m3-celebrations-0.png` })
+
+  const slides = page.locator('[aria-roledescription="slide"]')
+  if ((await slides.count()) !== 4) throw new Error('expected 4 slides')
+
+  // geometry at 390: first card ~54px from the left, ~65% wide, next card peeks on the right
+  const g = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('[aria-roledescription="slide"] article')].map((a) =>
+      a.getBoundingClientRect(),
+    )
+    return { l0: els[0]!.left, w0: els[0]!.width, l1: els[1]!.left, vw: innerWidth }
+  })
+  if (Math.abs(g.l0 - g.vw * 0.138) > 6) throw new Error(`first card gutter ${g.l0}`)
+  if (Math.abs(g.w0 / g.vw - 0.65 * 0.97) > 0.08) throw new Error(`card width ratio ${g.w0 / g.vw}`)
+  if (!(g.l1 < g.vw - 20)) throw new Error('next card does not peek')
+
+  const prev = page.getByRole('button', { name: /previous celebration/i })
+  const next = page.getByRole('button', { name: /next celebration/i })
+  if (!(await prev.isDisabled())) throw new Error('prev should be disabled on the first slide')
+  const caption = page.locator('[aria-live="polite"]')
+  if (!(await caption.innerText()).includes('MEHNDI')) throw new Error('caption not Mehndi')
+
+  // frames 15–18: neighbours are the same height as the active card (no scale / fade)
+  const hs = await page.evaluate(() =>
+    [...document.querySelectorAll('[aria-roledescription="slide"] article')].map(
+      (a) => a.getBoundingClientRect().height,
+    ),
+  )
+  if (Math.abs(hs[0]! - hs[1]!) > 0.5) throw new Error(`neighbour height differs ${hs.join(',')}`)
+  // arrows + caption/pill sync
+  await next.click()
+  await page.waitForTimeout(900)
+  if (!(await caption.innerText()).includes('SANGEET'))
+    throw new Error('caption not Sangeet after next')
+  if (!(await caption.innerText()).includes('Jewel tones')) throw new Error('theme pill not synced')
+  await page.screenshot({ path: `${OUT}/m3-celebrations-1.png` })
+
+  // dots + selected state
+  await page.getByRole('tab', { name: /celebration 3/i }).click()
+  await page.waitForTimeout(900)
+  if (!(await caption.innerText()).includes('HALDI')) throw new Error('dot 3 did not select Haldi')
+  if (
+    (await page.getByRole('tab', { name: /celebration 3/i }).getAttribute('aria-selected')) !==
+    'true'
+  )
+    throw new Error('dot not selected')
+
+  // last slide: next disabled, right edge gutter mirrors the left
+  await next.click()
+  await page.waitForTimeout(900)
+  if (!(await next.isDisabled())) throw new Error('next should be disabled on the last slide')
+  const last = await page.evaluate(() => {
+    const a = [...document.querySelectorAll('[aria-roledescription="slide"] article')]
+      .pop()!
+      .getBoundingClientRect()
+    return { gutter: innerWidth - a.right, vw: innerWidth }
+  })
+  if (Math.abs(last.gutter - last.vw * 0.138) > 6)
+    throw new Error(`last card gutter ${last.gutter}`)
+  await page.screenshot({ path: `${OUT}/m3-celebrations-3.png` })
+
+  // swipe back with the mouse/touch drag
+  const box = (await page.locator('[aria-roledescription="carousel"]').boundingBox())!
+  await page.mouse.move(box.x + 100, box.y + 200)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 300, box.y + 200, { steps: 8 })
+  await page.mouse.up()
+  await page.waitForTimeout(900)
+  if (!(await caption.innerText()).includes('HALDI'))
+    throw new Error('swipe right did not go back to Haldi')
+
+  // keyboard
+  await page.locator('[aria-roledescription="carousel"]').focus()
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForTimeout(800)
+  if (!(await caption.innerText()).includes('SANGEET')) throw new Error('ArrowLeft failed')
+  if (errors.length) throw new Error(errors.join(' | '))
+})
+
+test('M3 · event detail sheet: open/close (X, backdrop, Esc), calendar, focus, scroll lock', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await toSection(page, 'celebrations')
+  await page.waitForTimeout(1600)
+
+  const card = page.getByRole('button', { name: /mehndi.*open details/i })
+  const dialog = page.getByRole('dialog')
+  for (const how of ['x', 'backdrop', 'esc'] as const) {
+    await card.click()
+    await dialog.waitFor()
+    if ((await page.evaluate(() => document.body.style.overflow)) !== 'hidden')
+      throw new Error('body not locked')
+    await page.waitForTimeout(700)
+    if (how === 'x') await page.screenshot({ path: `${OUT}/m3-sheet.png` })
+    if (!(await dialog.locator('article').innerText()).includes('MEHNDI'))
+      throw new Error('sheet card text missing')
+    if (!(await dialog.innerText()).includes('Shades of green'))
+      throw new Error('theme pill missing in sheet')
+    if (how === 'x') await page.getByRole('button', { name: 'Close' }).click()
+    if (how === 'backdrop') await page.mouse.click(8, 400)
+    if (how === 'esc') await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'detached' })
+    if ((await page.evaluate(() => document.body.style.overflow)) === 'hidden')
+      throw new Error('body still locked')
+    const focused = await page.evaluate(
+      () => document.activeElement?.getAttribute('aria-label') ?? '',
+    )
+    if (!/mehndi/i.test(focused)) throw new Error(`focus not returned to the card (${focused})`)
+  }
+
+  // Add to calendar → 2 options, Google link carries this event's IST time
+  await card.click()
+  await dialog.waitFor()
+  await page.getByRole('button', { name: /add to calendar/i }).click()
+  const items = page.getByRole('menuitem')
+  if ((await items.count()) !== 2) throw new Error('expected 2 calendar options')
+  const href = (await items.first().getAttribute('href')) ?? ''
+  if (!href.includes('20270213T053000Z'))
+    throw new Error(`google link not Mehndi 11:00 IST: ${href}`)
+  await page.screenshot({ path: `${OUT}/m3-sheet-calendar.png` })
+  await page.keyboard.press('Escape')
+
+  // Tab stays inside the dialog
+  await dialog.waitFor({ state: 'detached' })
+  await card.click()
+  await dialog.waitFor()
+  for (let i = 0; i < 6; i++) await page.keyboard.press('Tab')
+  const inside = await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))
+  if (!inside) throw new Error('focus escaped the dialog')
+  if (errors.length) throw new Error(errors.join(' | '))
+})
+
+test('M3 · sheet fits at 320px and swipe-down closes it', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await toSection(page, 'celebrations')
+  await page.waitForTimeout(1600)
+  const overflow0 = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  if (overflow0 > 0) throw new Error(`overflow ${overflow0}px with the carousel at 320`)
+  await page.screenshot({ path: `${OUT}/m3-celebrations-320.png` })
+  await page.getByRole('button', { name: /mehndi.*open details/i }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.waitFor()
+  await page.waitForTimeout(700)
+  const fit = await page.evaluate(() => {
+    const d = document.querySelector('[role="dialog"] article')!.getBoundingClientRect()
+    return {
+      top: d.top,
+      bottom: d.bottom,
+      left: d.left,
+      right: d.right,
+      vw: innerWidth,
+      vh: innerHeight,
+    }
+  })
+  if (fit.left < 0 || fit.right > fit.vw || fit.top < 0 || fit.bottom > fit.vh)
+    throw new Error(`sheet card off-screen ${JSON.stringify(fit)}`)
+  await page.screenshot({ path: `${OUT}/m3-sheet-320.png` })
+  // swipe down on the card
+  const cx = (fit.left + fit.right) / 2
+  await page.mouse.move(cx, fit.top + 120)
+  await page.mouse.down()
+  await page.mouse.move(cx, fit.top + 330, { steps: 10 })
+  await page.mouse.up()
+  await dialog.waitFor({ state: 'detached' })
+})

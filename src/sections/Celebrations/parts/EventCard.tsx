@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { motion } from 'motion/react'
 import { Art } from '../../../components/ui/Art'
 import type { ArtKey } from '../../../content/assets'
 import type { CelebrationEvent } from '../../../content/wedding'
@@ -23,9 +24,12 @@ const cq = (n: number) => `${n}cqw`
 export function EventCard({
   event,
   className = '',
+  layoutId,
 }: {
   event: CelebrationEvent
   className?: string
+  /** shared-layout id so the card can zoom into the detail sheet (omitted for reduced motion) */
+  layoutId?: string
 }) {
   const z = zones[event.id]
   const key = `events.${event.id}` as ArtKey
@@ -35,7 +39,8 @@ export function EventCard({
     top: `${z.top}%`,
   }
   return (
-    <article
+    <motion.article
+      layoutId={layoutId}
       aria-label={event.name}
       className={`relative overflow-hidden rounded-[6px] bg-paper shadow-[0_10px_24px_-12px_rgba(60,45,20,.45),0_1px_2px_rgba(60,45,20,.1)] ${className}`}
       style={{ containerType: 'inline-size', aspectRatio: '9 / 16' }}
@@ -83,6 +88,6 @@ export function EventCard({
           ))}
         </p>
       </div>
-    </article>
+    </motion.article>
   )
 }

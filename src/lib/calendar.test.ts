@@ -67,3 +67,18 @@ describe('foldLine', () => {
     expect(foldLine(long).replace(/\r\n /g, '')).toBe(long)
   })
 })
+
+describe('eventCalendarEvent', () => {
+  it('maps a celebration to a titled, timed, located calendar entry', async () => {
+    const { eventCalendarEvent } = await import('./calendar')
+    const { wedding } = await import('../content/wedding')
+    const sangeet = wedding.celebrations.events.find((e) => e.id === 'sangeet')!
+    const ev = eventCalendarEvent(sangeet)
+    expect(ev.title).toBe("Sangeet · Kabir & Meher's Wedding")
+    expect(toUtcStamp(ev.start)).toBe('20270213T133000Z') // 7:00 pm IST
+    expect(toUtcStamp(ev.end)).toBe('20270213T180000Z') // 11:30 pm IST
+    expect(ev.location).toMatch(/^Main Lawn,.*Umaid Bhawan Palace/)
+    expect(ev.description).toContain('Ring Exchange 7:00 pm onwards')
+    expect(buildIcs(ev, new Date('2026-12-06T00:00:00Z'))).toContain('TRIGGER:-P1D')
+  })
+})

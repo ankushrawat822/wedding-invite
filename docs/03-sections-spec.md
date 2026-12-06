@@ -148,8 +148,7 @@ On the beige page (no card). Header, centred, padding-top 40px:
   **~54px (≈20% of a card)**. The gap between cards is **14px**. **First and last slides are edge-snapped** with a **~54px
   gutter** on the outer side (first: 54px from the left, only a right peek; last: 54px from the right, only a left peek; frames 14, 18).
   Implement with Embla `align: 'center'` + `containScroll: 'trimSnaps'`-style edge snapping and a 54px edge padding; verify against frames 14–18.
-- Non-active cards are scaled to 0.94 and fade to 0.85 opacity. The active card is 1.0. The scale is driven by
-  scroll progress, so it changes continuously during the drag.
+- Non-active cards are the same size and opacity as the active one (frames 15–18; the earlier 0.94 scale / 0.85 fade was dropped).
 - **Card anatomy** (illustration as full-bleed background art + text block):
   - **Text block** (top-left-centre area, ~60% width, from 22% card height):
     - Ordinal date "20TH" (Cinzel 22px, gold), then a micro line "FEB 2027, SATURDAY" (8px, .25em)

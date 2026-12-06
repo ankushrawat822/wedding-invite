@@ -1,4 +1,4 @@
-import { wedding } from '../content/wedding'
+import { wedding, type CelebrationEvent } from '../content/wedding'
 
 export interface CalendarEvent {
   title: string
@@ -123,3 +123,27 @@ export function mainCalendarEvent(): CalendarEvent {
 }
 
 export const mainIcsFilename = () => `${wedding.slug}-wedding.ics`
+
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())
+
+/** Calendar entry for one celebration (used by the event detail sheet's "Add to calendar"). */
+export function eventCalendarEvent(ev: CelebrationEvent): CalendarEvent {
+  const site = (import.meta.env.VITE_SITE_URL as string | undefined) ?? ''
+  const place = ev.place
+    .join(' ')
+    .replace(/^at\s+/i, '')
+    .replace(/,\s*,/g, ',')
+  const times = ev.details.map((d) => (d.label ? `${d.label} ${d.value}` : d.value)).join(' · ')
+  return {
+    title: `${titleCase(ev.name)} · ${wedding.calendar.title}`,
+    start: ev.calendar.start,
+    end: ev.calendar.end,
+    location: place,
+    description:
+      `${ev.description.join(' ')} (${times}). ${wedding.calendar.descriptionPrefix} ${site}`.trim(),
+    reminderMinutesBefore: wedding.calendar.reminderMinutesBefore,
+    slug: `${wedding.slug}-${ev.id}`,
+  }
+}
+
+export const eventIcsFilename = (ev: CelebrationEvent) => `${wedding.slug}-${ev.id}.ics`
