@@ -20,7 +20,7 @@ test('section screenshots at 390x844', async ({ page }) => {
     await section.scrollIntoViewIfNeeded()
     await section.evaluate((el) => el.scrollIntoView({ block: 'start' }))
     await page.evaluate(() => window.scrollBy(0, -12))
-    await page.waitForTimeout(350)
+    await page.waitForTimeout(1700)
     await page.screenshot({ path: `${OUT}/${String(i).padStart(2, '0')}-${name}.png` })
     i++
   }
@@ -341,4 +341,62 @@ test('MA · event card live text fits its card at the 320px card width (192px) a
     }, width)
     if (bad.length) throw new Error(bad.join('\n'))
   }
+})
+
+test('M2 · venue maps link, rsvp tel links, reveal animation (and reduced motion)', async ({
+  page,
+  browser,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+
+  // Maps link: real <a>, official deep link, opens in a new tab safely.
+  const maps = page.getByRole('link', { name: /open in google maps/i })
+  const href = await maps.getAttribute('href')
+  if (!href?.startsWith('https://www.google.com/maps/search/?api=1&query=Umaid'))
+    throw new Error(`bad maps href: ${href}`)
+  if ((await maps.getAttribute('target')) !== '_blank')
+    throw new Error('maps link should open a new tab')
+  if (!(await maps.getAttribute('rel'))?.includes('noopener'))
+    throw new Error('maps link missing noopener')
+
+  // RSVP: three tel: links with the dummy numbers.
+  const tels = await page
+    .locator('a[href^="tel:"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+  if (
+    JSON.stringify(tels) !==
+    JSON.stringify(['tel:+919800000001', 'tel:+919800000002', 'tel:+919800000003'])
+  )
+    throw new Error(`tel links: ${tels.join(',')}`)
+
+  // Reveal: content is hidden before the section is scrolled to, then fades/rises in.
+  const lead = page.locator('#blessings-lead')
+  const op0 = await lead.evaluate((e) => getComputedStyle(e.parentElement!).opacity)
+  if (Number(op0) > 0.05) throw new Error(`blessings text visible before scroll (opacity ${op0})`)
+  await toSection(page, 'blessings')
+  await page.waitForTimeout(1800)
+  const op1 = await lead.evaluate((e) => getComputedStyle(e.parentElement!).opacity)
+  if (Number(op1) < 0.99) throw new Error(`blessings text not revealed (opacity ${op1})`)
+  if (errors.length) throw new Error(errors.join(' | '))
+
+  // Reduced motion: still revealed, but with no translate (opacity-only).
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  })
+  const rm = await ctx.newPage()
+  await rm.goto('/')
+  await rm.evaluate(() => document.fonts.ready)
+  await toSection(rm, 'family-invite')
+  await rm.waitForTimeout(600)
+  const tf = await rm
+    .locator('section[data-section="family-invite"] h2')
+    .first()
+    .evaluate((e) => getComputedStyle(e.parentElement!.parentElement!).transform)
+  if (tf !== 'none' && !/matrix\(1, 0, 0, 1, 0, 0\)/.test(tf))
+    throw new Error(`reduced motion still moves: ${tf}`)
+  await ctx.close()
 })

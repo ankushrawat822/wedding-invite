@@ -64,3 +64,7 @@ Items the fidelity-reviewer still rated "needs work" after batch B. The owner ap
 | Sangeet card | Gramophone horn and table read small/pale; scale up ~1.4×, deepen the cream horn, and thicken the left-edge blossom spray (dense pink clusters down the whole left side). |
 | Brass still life | Elephant and stool legs still look crude (barrel-like); needs sculpted legs. Left/right edges are now feathered (done); consider also a soft bottom ground shadow. |
 | Haldi / Shubh Vivah | Rated close match. Optional: Shubh Vivah bottom scene a touch flat and bead chains thin. |
+
+### M2 reviewer notes (not actioned)
+- Blessings rated "needs work" (whitespace above the text, latkan beads brighter than the reference's dark bronze): layout kept because in frame 12 the text sits directly under the latkan tassels, as ours does; the bead colour can be toned toward bronze in M7.
+- Family vine was enlarged (w 40% → 56%) after review. RSVP and Venue rated close match.
