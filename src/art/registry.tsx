@@ -37,6 +37,9 @@ export interface RasterPiece {
 export const rasterPieces: RasterPiece[] = [
   { key: 'hero.bg', Component: HeroBg },
   { key: 'events.mehndi', Component: EventMehndi },
+  // animated card (EventCard): still background + the drawing as its own layer
+  { key: 'events.mehndiBg', Component: () => <EventMehndi layer="bg" /> },
+  { key: 'events.mehndiArt', Component: () => <EventMehndi layer="art" /> },
   { key: 'events.sangeet', Component: EventSangeet },
   { key: 'events.haldi', Component: EventHaldi },
   { key: 'events.shubhVivah', Component: EventShubhVivah },

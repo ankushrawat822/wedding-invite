@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { useInView } from '../../hooks/useInView'
 import { Eyebrow } from '../../components/ui/Eyebrow'
 import { SectionTitle } from '../../components/ui/SectionTitle'
 import { ItalicLead } from '../../components/ui/ItalicLead'
@@ -16,12 +17,15 @@ export function Celebrations() {
   const [open, setOpen] = useState<CelebrationEvent | null>(null)
   const [trigger, setTrigger] = useState<HTMLElement | null>(null)
   const close = useCallback(() => setOpen(null), [])
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref)
 
   return (
     <section
+      ref={ref}
       data-section="celebrations"
       aria-labelledby="celebrations-title"
-      className="px-0 pb-8 pt-10"
+      className={`px-0 pb-8 pt-10 ${inView ? '' : 'is-paused'}`}
     >
       <Reveal>
         <RevealItem>

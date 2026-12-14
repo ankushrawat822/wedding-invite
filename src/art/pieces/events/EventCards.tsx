@@ -18,10 +18,11 @@ import { EventCardSvg } from './shared'
  *  Shubh Vivah x 200–516, y 190–600   (bells top-left, still life across the bottom)
  */
 
-export function EventMehndi() {
+export function EventMehndi({ layer }: { layer?: 'all' | 'bg' | 'art' } = {}) {
   return (
     <EventCardSvg
       seed={51}
+      layer={layer}
       washes={[
         { cx: 500, cy: 380, r: 190, color: '#BFD9A0', opacity: 0.45 },
         { cx: 470, cy: 840, r: 170, color: '#D6E6A8', opacity: 0.4 },

@@ -4,6 +4,8 @@
     "blossom-vine-yellow.webp",
     "brass-still-life.webp",
     "event-haldi.webp",
+    "event-mehndi-art.webp",
+    "event-mehndi-bg.webp",
     "event-mehndi.webp",
     "event-sangeet.webp",
     "event-shubh-vivah.webp",
@@ -31,6 +33,8 @@
     "event-sangeet.webp": 56932,
     "event-haldi.webp": 72490,
     "event-shubh-vivah.webp": 110900,
-    "brass-still-life.webp": 117832
+    "brass-still-life.webp": 117832,
+    "event-mehndi-bg.webp": 8988,
+    "event-mehndi-art.webp": 83520
   }
 }

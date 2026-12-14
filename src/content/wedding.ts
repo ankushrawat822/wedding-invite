@@ -8,13 +8,8 @@ export interface EventDetail {
   value: string
 }
 
-export interface EventTheme {
-  label: string
-  swatches: [string, string, string]
-}
-
 export interface CelebrationEvent {
-  id: 'mehndi' | 'sangeet' | 'haldi' | 'shubhVivah'
+  id: 'mehndi' | 'sangeet' | 'haldi' | 'shubhVivah' | 'reception'
   name: string
   ordinal: string
   micro: string
@@ -23,7 +18,6 @@ export interface CelebrationEvent {
   place: string[]
   /** Short line under the carousel, e.g. "13 Feb, 11:00 am" */
   dateLabel: string
-  theme: EventTheme
   calendar: { start: string; end: string }
 }
 
@@ -45,72 +39,88 @@ export interface SeedWish {
   message: string
 }
 
-const groomFirst = 'Kabir'
-const brideFirst = 'Meher'
+const groomFirst = 'Rengarajan'
+const brideFirst = 'Amisha'
+/** Owner's display order: bride's name first (scroll, titles, calendar). */
+const couplePair = `${brideFirst} & ${groomFirst}`
+const couplePairUpper = couplePair.toUpperCase()
 
 const events: CelebrationEvent[] = [
   {
     id: 'mehndi',
-    name: 'MEHNDI',
-    ordinal: '13TH',
-    micro: 'FEB 2027, SATURDAY',
-    description: ['Join us for a colorful morning of', 'mehendi, laughter and music'],
+    // `\n` = line break on the card (elsewhere it reads as a space)
+    name: 'MATA PUJAN\n& MEHENDI',
+    ordinal: '19TH',
+    micro: 'FEB 2027, FRIDAY',
+    description: ["Begin with Mata's blessings, then", 'let the mehendi and the music flow'],
+    // time not given yet by the owner: kept from the template
     details: [{ value: '11:00 am onwards' }],
-    place: ['at Poolside,', 'Umaid Bhawan Palace, Jodhpur'],
-    dateLabel: '13 Feb, 11:00 am',
-    theme: { label: 'Shades of green', swatches: ['#3F7D3A', '#7FB24A', '#C8D96A'] },
-    calendar: { start: '2027-02-13T11:00:00+05:30', end: '2027-02-13T14:00:00+05:30' },
+    place: ['at Ujjain Nivas'],
+    dateLabel: '19 Feb, 11:00 am',
+    calendar: { start: '2027-02-19T11:00:00+05:30', end: '2027-02-19T14:00:00+05:30' },
   },
-  {
-    id: 'sangeet',
-    name: 'SANGEET',
-    ordinal: '13TH',
-    micro: 'FEB 2027, SATURDAY',
-    description: ['A night of song, dance, laughter', 'and unforgettable memories'],
-    details: [
-      { label: 'Ring Exchange', value: '7:00 pm onwards' },
-      { label: 'Dinner', value: '8:30 pm onwards' },
-    ],
-    place: ['at Main Lawn,', 'Umaid Bhawan Palace, Jodhpur'],
-    dateLabel: '13 Feb, 7:00 pm',
-    theme: { label: 'Jewel tones & sparkle', swatches: ['#2B2F8F', '#6A2C8E', '#C9A227'] },
-    calendar: { start: '2027-02-13T19:00:00+05:30', end: '2027-02-13T23:30:00+05:30' },
-  },
+  // owner order: Mata Pujan & Mehendi (19th) → Haldi (20th) → …
   {
     id: 'haldi',
     name: 'HALDI',
-    ordinal: '14TH',
-    micro: 'FEB 2027, SUNDAY',
+    ordinal: '20TH',
+    micro: 'FEB 2027, SATURDAY',
     description: [
       'Join us for a bright and joyful haldi',
       'morning filled with turmeric,',
       'tradition and smiles',
     ],
+    // time not given yet by the owner: kept from the template
     details: [{ value: '11:00 am onwards' }],
-    place: ['at Poolside,', 'Umaid Bhawan Palace, Jodhpur'],
-    dateLabel: '14 Feb, 11:00 am',
-    theme: { label: 'Yellow & white', swatches: ['#E8C21E', '#F3DF6B', '#FFFFFF'] },
-    calendar: { start: '2027-02-14T11:00:00+05:30', end: '2027-02-14T13:30:00+05:30' },
+    place: ['at Haldi Lawn,', 'Malgudi Days Resort, Ujjain'],
+    dateLabel: '20 Feb, 11:00 am',
+    calendar: { start: '2027-02-20T11:00:00+05:30', end: '2027-02-20T13:30:00+05:30' },
+  },
+  {
+    id: 'sangeet',
+    name: 'SANGEET',
+    ordinal: '20TH',
+    micro: 'FEB 2027, SATURDAY',
+    description: ['A night of song, dance, laughter', 'and unforgettable memories'],
+    details: [{ value: '7:00 pm onwards' }],
+    place: ['at Main Lawn,', 'Malgudi Days Resort, Ujjain'],
+    dateLabel: '20 Feb, 7:00 pm',
+    calendar: { start: '2027-02-20T19:00:00+05:30', end: '2027-02-20T23:30:00+05:30' },
   },
   {
     id: 'shubhVivah',
     name: 'SHUBH VIVAH',
-    ordinal: '14TH',
+    ordinal: '21ST',
     micro: 'FEB 2027, SUNDAY',
     description: [
-      'Join us for a lively wedding evening',
-      'as the baraat arrives and the varmala',
-      'marks the beginning of a',
-      'beautiful journey together',
+      'Join us on this auspicious morning',
+      'as two families become one and',
+      'two hearts begin their forever,',
+      'blessed by your presence',
     ],
-    details: [
-      { label: 'Baraat', value: '7:00 pm onwards' },
-      { label: 'Dinner', value: '8:00 pm onwards' },
+    details: [{ value: '9:00 am onwards' }],
+    place: ['at the Amphitheatre,', 'Malgudi Days Resort, Ujjain'],
+    dateLabel: '21 Feb, 9:00 am',
+    // end time not given: matches the main wedding calendar entry (noon)
+    calendar: { start: '2027-02-21T09:00:00+05:30', end: '2027-02-21T12:00:00+05:30' },
+  },
+  {
+    // owner's reception mock-up (art-src/gemini/reception_art_card.png): text taken from it
+    id: 'reception',
+    name: 'RECEPTION DINNER\n& PARTY BALL',
+    ordinal: '21ST',
+    micro: 'FEB 2027, SUNDAY',
+    description: [
+      'Join us for an evening of celebration,',
+      'dance, and dining as we celebrate',
+      'the newlyweds at their',
+      'Wedding Reception',
     ],
-    place: ['at Main Lawn,', 'Umaid Bhawan Palace, Jodhpur'],
-    dateLabel: '14 Feb, 7:00 pm',
-    theme: { label: 'Royal pastels', swatches: ['#F2C4CE', '#BFE3D6', '#EAD9B8'] },
-    calendar: { start: '2027-02-14T19:00:00+05:30', end: '2027-02-14T23:30:00+05:30' },
+    details: [{ value: '7:30 pm onwards' }],
+    place: ['at the Grand Ballroom,', 'Malgudi Days Resort, Ujjain'],
+    dateLabel: '21 Feb, 7:30 pm',
+    // end time not given yet: assumed 11:30 pm
+    calendar: { start: '2027-02-21T19:30:00+05:30', end: '2027-02-21T23:30:00+05:30' },
   },
 ]
 
@@ -155,17 +165,17 @@ const contacts: Contact[] = [
 
 export const wedding = {
   slug: 'kabir-meher',
-  documentTitle: `${groomFirst} & ${brideFirst} · Wedding Invitation`,
+  documentTitle: `${couplePair} · Wedding Invitation`,
 
   couple: {
     groom: {
       first: groomFirst,
-      full: 'Kabir Malhotra',
-      parentsLine: ['S/o Shri Rajiv Malhotra', 'and Smt. Anjali Malhotra'],
+      full: 'Rengarajan Bhaskar',
+      parentsLine: ['S/o Shri R. Bhaskar', 'and Shmt. B. Kalai Selvi'],
     },
-    bride: { first: brideFirst, full: 'Meher Oberoi' },
-    monogram: ['K', 'M'] as [string, string],
-    shortTitle: `${groomFirst} & ${brideFirst}`,
+    bride: { first: brideFirst, full: 'Amisha Shrivastava' },
+    monogram: ['A', 'R'] as [string, string],
+    shortTitle: couplePair,
   },
 
   hero: {
@@ -194,9 +204,9 @@ export const wedding = {
   scroll: {
     eyebrow: 'WEDDING INVITATION',
     connector: 'AND',
-    dateLong: '14th Feb 2027, Sunday',
+    dateLong: '21st Feb 2027, Sunday',
     dateHint: 'Tap the date to add it to your calendar',
-    venueShort: 'Umaid Bhawan Palace, Jodhpur',
+    venueShort: 'Malgudi Days Resort, Ujjain',
     closedHint: 'Tap the scroll to open',
     openedAnnouncement: 'Invitation opened',
     calendarOptions: { google: 'Google Calendar', ics: 'Apple or Outlook calendar' },
@@ -204,34 +214,36 @@ export const wedding = {
 
   /** Main wedding calendar event (times in Asia/Kolkata, +05:30). */
   calendar: {
-    title: `${groomFirst} & ${brideFirst}'s Wedding`,
-    start: '2027-02-14T19:00:00+05:30',
-    end: '2027-02-14T23:30:00+05:30',
-    location: 'Umaid Bhawan Palace, Circuit House Road, Jodhpur, Rajasthan',
-    descriptionPrefix: 'With love, the Oberoi & Malhotra families.',
+    title: `${couplePair}'s Wedding`,
+    start: '2027-02-21T08:00:00+05:30',
+    end: '2027-02-21T12:00:00+05:30',
+    location: 'Malgudi Days Resort, Ujjain, Madhya Pradesh',
+    descriptionPrefix: 'With love, the Shrivastava & Bhaskar families.',
     reminderMinutesBefore: 24 * 60,
   },
 
   blessings: {
     lead: 'With the blessings of',
-    line1: 'LT. SHRI HARISH OBEROI',
+    line1: 'LT. SHRI KAMLESH CHANDRA SHRIVASTAVA',
     connector: 'AND',
-    line2: 'SMT. SAVITRI OBEROI',
+    line2: 'SHMT. USHA DEVI SHRIVASTAVA',
   },
 
   family: {
-    lead: ['Smt. Nandini Oberoi requests your gracious presence', 'at the wedding of her daughter'],
-    nameA: 'MEHER OBEROI',
+    lead: [
+      'Shri Jitendra Kumar Shrivastava requests your gracious presence',
+      'at the wedding of his daughter',
+    ],
+    nameA: 'AMISHA SHRIVASTAVA',
     connector: 'WITH',
-    nameB: 'KABIR MALHOTRA',
-    trailing: ['S/o Shri Rajiv Malhotra', 'and Smt. Anjali Malhotra'],
+    nameB: 'RENGARAJAN BHASKAR',
+    trailing: ['S/o Shri R. Bhaskar', 'and Shmt. B. Kalai Selvi'],
   },
 
   celebrations: {
-    eyebrow: '13 & 14 FEB 2027',
+    eyebrow: '19, 20 & 21 FEB 2027',
     title: 'THE CELEBRATIONS',
-    lead: 'Swipe to see all four, tap one to open it',
-    colourThemeLabel: 'COLOUR THEME',
+    lead: 'Swipe to see all five, tap one to open it',
     addToCalendar: 'Add to calendar',
     events,
   },
@@ -245,19 +257,19 @@ export const wedding = {
   },
 
   wishes: {
-    eyebrow: `FOR ${groomFirst.toUpperCase()} & ${brideFirst.toUpperCase()}`,
+    eyebrow: `FOR ${couplePairUpper}`,
     title: 'SEND YOUR WISHES',
     namePlaceholder: 'Your name',
     messagePlaceholder: 'Write a message for the couple',
     button: 'Send wishes',
     busy: 'Sending…',
-    success: `Your wishes were sent to ${groomFirst} & ${brideFirst}`,
+    success: `Your wishes were sent to ${couplePair}`,
     seeAll: 'See all wishes',
     seed: seedWishes,
   },
 
   sharePhotos: {
-    eyebrow: `FOR ${groomFirst.toUpperCase()} & ${brideFirst.toUpperCase()}`,
+    eyebrow: `FOR ${couplePairUpper}`,
     title: 'SHARE YOUR PHOTOS',
     lead: ['Clicked a lovely moment of the couple?', 'Add it to their wedding album'],
     dropzone: 'Tap to add photos of the couple',

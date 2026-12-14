@@ -1,0 +1,63 @@
+[
+  {
+    "src": "/art/custom/sangeet/lantern-big.webp",
+    "left": 5.556,
+    "top": -1.354,
+    "width": 12.5,
+    "rot": 2.2,
+    "d": 4.8,
+    "origin": "50% 0%"
+  },
+  {
+    "src": "/art/custom/sangeet/lantern-small.webp",
+    "left": 18.981,
+    "top": -1.771,
+    "width": 8.981,
+    "rot": 2.6,
+    "d": 4.1,
+    "delay": -1.6,
+    "origin": "50% 0%"
+  },
+  {
+    "src": "/art/custom/sangeet/notes.webp",
+    "left": 43.519,
+    "top": 78.125,
+    "width": 23.333,
+    "rot": 3,
+    "x": 8,
+    "y": -14,
+    "op": 0.65,
+    "d": 4.6,
+    "origin": "50% 50%"
+  },
+  {
+    "src": "/art/custom/sangeet/petal-1.webp",
+    "left": 59.259,
+    "top": 85.417,
+    "width": 3.611,
+    "rot": 16,
+    "x": 10,
+    "y": -12,
+    "d": 4.8,
+    "origin": "50% 50%"
+  },
+  {
+    "src": "/art/custom/sangeet/petal-2.webp",
+    "left": 92.593,
+    "top": 88.542,
+    "width": 3.889,
+    "rot": 20,
+    "x": -8,
+    "y": -10,
+    "d": 5.6,
+    "delay": -2,
+    "origin": "50% 50%"
+  },
+  {
+    "glow": true,
+    "left": 86.5,
+    "top": 94.1,
+    "width": 5.5,
+    "d": 1.6
+  }
+]

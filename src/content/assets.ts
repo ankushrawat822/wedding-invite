@@ -26,7 +26,9 @@ export const art = {
   hero: {
     bg: {
       file: 'hero-bg.webp',
-      size: [1080, 2340],
+      // owner's art (art-src/gemini → scripts/process-custom-art.mjs); includes the gold arch + bottom scene
+      src: '/art/custom/hero-bg.webp',
+      size: [756, 1344],
       placeholder: { shape: 'full', tint: ['#DCEAD6', '#EEF1DD', '#F4E4E8'] },
     },
     frame: {
@@ -46,7 +48,8 @@ export const art = {
     },
     ganesha: {
       file: 'ganesha-lotus.webp',
-      size: [900, 900],
+      src: '/art/custom/ganesha.webp',
+      size: [820, 1009],
       placeholder: { shape: 'object', tint: ['#D9506A', '#F2B8A0', '#8FA77A'] },
     },
     palaceScene: {
@@ -107,16 +110,39 @@ export const art = {
     },
     sangeet: {
       file: 'event-sangeet.webp',
+      // owner's art, night theme: scripts/build-sangeet-card.mjs (background + still pieces; moving pieces separate)
+      src: '/art/custom/event-sangeet.webp',
       size: [1080, 1920],
       placeholder: { shape: 'edge', tint: ['#2B2F8F', '#6A2C8E', '#C9A227'] },
     },
+    mehndiBg: {
+      file: 'event-mehndi-bg.webp',
+      size: [1080, 1920],
+      placeholder: { shape: 'full', tint: ['#EEF3DC', '#F6F4E4', '#FAF7E8'] },
+    },
+    mehndiArt: {
+      file: 'event-mehndi-art.webp',
+      size: [1080, 1920],
+      placeholder: { shape: 'edge', tint: ['#3F7D3A', '#7FB24A', '#C8D96A'] },
+    },
     haldi: {
       file: 'event-haldi.webp',
+      // owner's art: composed from art-src/gemini/"haldi art.png" by scripts/build-haldi-card.mjs
+      src: '/art/custom/event-haldi.webp',
       size: [1080, 1920],
       placeholder: { shape: 'edge', tint: ['#E8C21E', '#F3DF6B', '#E8821E'] },
     },
+    reception: {
+      file: 'event-reception.webp',
+      // owner's mock-up with its baked-in text painted out: scripts/build-reception-card.mjs (static)
+      src: '/art/custom/event-reception.webp',
+      size: [1080, 1920],
+      placeholder: { shape: 'full', tint: ['#0F1C2B', '#1A2A40', '#C9A45C'] },
+    },
     shubhVivah: {
       file: 'event-shubh-vivah.webp',
+      // owner's mock-up re-laid in corners (banana tree, toran, kalash + lamp): scripts/build-vivah-card.mjs (static)
+      src: '/art/custom/event-shubh-vivah.webp',
       size: [1080, 1920],
       placeholder: { shape: 'edge', tint: ['#F2C4CE', '#BFE3D6', '#EAD9B8'] },
     },
