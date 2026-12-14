@@ -8,13 +8,13 @@ with the **same wording patterns**.
 ## Couple
 | Key | Value |
 |---|---|
-| groom.first | Kabir |
-| groom.full | Kabir Malhotra |
-| groom.parentsLine | S/o Shri Rajiv Malhotra / and Smt. Anjali Malhotra |
-| bride.first | Meher |
-| bride.full | Meher Oberoi |
-| couple.monogram | K + M (rendered as overlapping Cinzel capitals, see S2) |
-| couple.shortTitle | Kabir & Meher |
+| groom.first | Rengarajan |
+| groom.full | Rengarajan Bhaskar |
+| groom.parentsLine | S/o Shri R. Bhaskar / and Shmt. B. Kalai Selvi |
+| bride.first | Amisha (shown first everywhere: owner's order) |
+| bride.full | Amisha Shrivastava |
+| couple.monogram | A + R (rendered as overlapping Cinzel capitals, see S2) |
+| couple.shortTitle | Amisha & Rengarajan |
 | slug | kabir-meher |
 
 ## Hero (fixed text — do not translate)
@@ -24,45 +24,46 @@ with the **same wording patterns**.
 
 ## Scroll invitation
 - eyebrow: WEDDING INVITATION
-- names order: Kabir AND Meher
-- wedding.dateLong: 14th Feb 2027, Sunday
+- names order: Amisha AND Rengarajan
+- wedding.dateLong: 21st Feb 2027, Sunday
 - hint: Tap the date to add it to your calendar
-- venue.shortName: Umaid Bhawan Palace, Jodhpur
+- venue.shortName: Malgudi Days Resort, Ujjain
 - closedHint: Tap the scroll to open
 
 ## Calendar event (main wedding)
 | Field | Value |
 |---|---|
-| title | Kabir & Meher's Wedding |
-| start | 2027-02-14 19:00 Asia/Kolkata |
-| end | 2027-02-14 23:30 Asia/Kolkata |
-| location | Umaid Bhawan Palace, Circuit House Road, Jodhpur, Rajasthan |
-| description | With love, the Oberoi & Malhotra families. {VITE_SITE_URL} |
+| title | Amisha & Rengarajan's Wedding |
+| start | 2027-02-21 08:00 Asia/Kolkata |
+| end | 2027-02-21 12:00 Asia/Kolkata |
+| location | Malgudi Days Resort, Ujjain, Madhya Pradesh |
+| description | With love, the Shrivastava & Bhaskar families. {VITE_SITE_URL} |
 | reminder | 1 day before |
 
 ## Blessings
 - lead: With the blessings of
-- line1: LT. SHRI HARISH OBEROI
-- line2: SMT. SAVITRI OBEROI
+- line1: LT. SHRI KAMLESH CHANDRA SHRIVASTAVA
+- line2: SHMT. USHA DEVI SHRIVASTAVA
 
 ## Family invitation
-- lead: Smt. Nandini Oberoi requests your gracious presence / at the wedding of her daughter
-- name A: MEHER OBEROI
+- lead: Shri Jitendra Kumar Shrivastava requests your gracious presence / at the wedding of his daughter
+- name A: AMISHA SHRIVASTAVA
 - connector: WITH
-- name B: KABIR MALHOTRA
-- trailing: S/o Shri Rajiv Malhotra / and Smt. Anjali Malhotra
+- name B: RENGARAJAN BHASKAR
+- trailing: S/o Shri R. Bhaskar / and Shmt. B. Kalai Selvi
 
 ## Celebrations
-- eyebrow: 13 & 14 FEB 2027
+- eyebrow: 19, 20 & 21 FEB 2027
 - title: THE CELEBRATIONS
-- lead: Swipe to see all four, tap one to open it
+- lead: Swipe to see all five, tap one to open it
 
 | # | Event | Ordinal / micro | Description (card) | Details | Place | Under-card date | Colour theme |
 |---|---|---|---|---|---|---|---|
-| 1 | MEHNDI | 13TH · FEB 2027, SATURDAY | Join us for a colorful morning of / mehendi, laughter and music | 11:00 am onwards | at Poolside, / Umaid Bhawan Palace, Jodhpur | 13 Feb, 11:00 am | Shades of green |
-| 2 | SANGEET | 13TH · FEB 2027, SATURDAY | A night of song, dance, laughter / and unforgettable memories | Ring Exchange · 7:00 pm onwards / Dinner · 8:30 pm onwards | at Main Lawn, / Umaid Bhawan Palace, Jodhpur | 13 Feb, 7:00 pm | Jewel tones & sparkle |
-| 3 | HALDI | 14TH · FEB 2027, SUNDAY | Join us for a bright and joyful haldi / morning filled with turmeric, / tradition and smiles | 11:00 am onwards | at Poolside, / Umaid Bhawan Palace, Jodhpur | 14 Feb, 11:00 am | Yellow & white |
-| 4 | SHUBH VIVAH | 14TH · FEB 2027, SUNDAY | Join us for a lively wedding evening / as the baraat arrives and the varmala / marks the beginning of a / beautiful journey together | Baraat · 7:00 pm onwards / Dinner · 8:00 pm onwards | at Main Lawn, / Umaid Bhawan Palace, Jodhpur | 14 Feb, 7:00 pm | Royal pastels |
+| 1 | MATA PUJAN / & MEHENDI | 19TH · FEB 2027, FRIDAY | Begin with Mata's blessings, then / let the mehendi and the music flow | 11:00 am onwards (time TBC) | at Ujjain Nivas | 19 Feb, 11:00 am | Shades of green |
+| 2 | HALDI | 20TH · FEB 2027, SATURDAY | Join us for a bright and joyful haldi / morning filled with turmeric, / tradition and smiles | 11:00 am onwards (time TBC) | at Haldi Lawn, / Malgudi Days Resort, Ujjain | 20 Feb, 11:00 am | – |
+| 3 | SANGEET | 20TH · FEB 2027, SATURDAY | A night of song, dance, laughter / and unforgettable memories | 7:00 pm onwards | at Main Lawn, / Malgudi Days Resort, Ujjain | 20 Feb, 7:00 pm | – |
+| 4 | SHUBH VIVAH | 21ST · FEB 2027, SUNDAY | Join us on this auspicious morning / as two families become one and / two hearts begin their forever, / blessed by your presence | 9:00 am onwards | at the Amphitheatre, / Malgudi Days Resort, Ujjain | 21 Feb, 9:00 am | – |
+| 5 | RECEPTION DINNER / & PARTY BALL | 21ST · FEB 2027, SUNDAY | Join us for an evening of celebration, / dance, and dining as we celebrate / the newlyweds at their / Wedding Reception | 7:30 pm onwards | at the Grand Ballroom, / Malgudi Days Resort, Ujjain | 21 Feb, 7:30 pm | – |
 
 Per-event calendar times (for the detail sheet's "Add to calendar"): Mehndi 11:00–14:00, Sangeet 19:00–23:30
 (13 Feb), Haldi 11:00–13:30, Shubh Vivah 19:00–23:30 (14 Feb).

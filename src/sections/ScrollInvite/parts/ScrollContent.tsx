@@ -37,22 +37,31 @@ function Line({
   )
 }
 
-const name =
-  'text-center font-display text-[clamp(24px,8.4vw,32px)] uppercase leading-[1.08] tracking-[0.02em] text-ink'
+const name = 'text-center font-display uppercase leading-[1.08] tracking-[0.02em] text-ink'
+
+/**
+ * Name size: the usual clamp, capped so the whole name fits the paper width on one line
+ * (≈0.8em per Cinzel Decorative capital; 100cqi = content width, see container-type below).
+ */
+const nameSize = (n: string) => ({
+  fontSize: `min(clamp(24px, 8.4vw, 32px), calc(92cqi / ${(n.length * 0.8).toFixed(2)}))`,
+})
 
 /** Everything below the monogram on the open scroll (S2, docs/03). */
 export function ScrollContent({ open, restored }: { open: boolean; restored: boolean }) {
   const { scroll, couple } = wedding
   const p = { open, restored }
   return (
-    <div inert={!open} className="flex flex-col items-center">
+    <div inert={!open} className="flex w-full flex-col items-center [container-type:inline-size]">
       <Line i={0} {...p} className="mt-[18px]">
         <p className="text-center text-[10.5px] font-medium uppercase tracking-[0.3em] text-gold">
           {scroll.eyebrow}
         </p>
       </Line>
       <Line i={1} {...p} className="mt-[14px]">
-        <p className={name}>{couple.groom.first}</p>
+        <p className={name} style={nameSize(couple.bride.first)}>
+          {couple.bride.first}
+        </p>
       </Line>
       <Line i={2} {...p} className="my-[6px]">
         <p className="text-center text-[9px] font-medium uppercase tracking-[0.3em] text-ink-muted">
@@ -60,7 +69,9 @@ export function ScrollContent({ open, restored }: { open: boolean; restored: boo
         </p>
       </Line>
       <Line i={3} {...p}>
-        <p className={name}>{couple.bride.first}</p>
+        <p className={name} style={nameSize(couple.groom.first)}>
+          {couple.groom.first}
+        </p>
       </Line>
       <Line i={4} {...p} className="mt-[16px] max-w-full">
         <DatePill />
@@ -70,7 +81,7 @@ export function ScrollContent({ open, restored }: { open: boolean; restored: boo
           {scroll.dateHint}
         </p>
       </Line>
-      <Line i={6} {...p} className="mt-[8px]">
+      <Line i={6} {...p} className="mt-[8px] max-w-full">
         <p className="text-balance text-center text-[15px] font-medium leading-tight text-ink">
           {scroll.venueShort}
         </p>

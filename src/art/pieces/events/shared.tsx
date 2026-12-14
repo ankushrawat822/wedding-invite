@@ -9,12 +9,15 @@ export function EventCardSvg({
   washes = [],
   seed = 1,
   filterScale = 2.4,
+  layer = 'all',
 }: {
   children: (id: string) => ReactNode
   /** faint colour pools echoing the card's colour theme */
   washes?: { cx: number; cy: number; r: number; color: string; opacity: number }[]
   seed?: number
   filterScale?: number
+  /** 'bg' = paper + washes + grain only, 'art' = the drawing only on transparent (animated cards), 'all' = both */
+  layer?: 'all' | 'bg' | 'art'
 }) {
   const id = useUid('ev')
   const { w, h } = EVENT
@@ -26,14 +29,18 @@ export function EventCardSvg({
           <feGaussianBlur stdDeviation="46" />
         </filter>
       </defs>
-      <rect width={w} height={h} fill="#FAF7E8" />
-      <g filter={`url(#${id}wash)`}>
-        {washes.map((p, i) => (
-          <circle key={i} cx={p.cx} cy={p.cy} r={p.r} fill={p.color} opacity={p.opacity} />
-        ))}
-      </g>
-      <g filter={`url(#${id}-edge)`}>{children(id)}</g>
-      <PaperGrain id={id} width={w} height={h} opacity={0.05} />
+      {layer !== 'art' && (
+        <>
+          <rect width={w} height={h} fill="#FAF7E8" />
+          <g filter={`url(#${id}wash)`}>
+            {washes.map((p, i) => (
+              <circle key={i} cx={p.cx} cy={p.cy} r={p.r} fill={p.color} opacity={p.opacity} />
+            ))}
+          </g>
+        </>
+      )}
+      {layer !== 'bg' && <g filter={`url(#${id}-edge)`}>{children(id)}</g>}
+      {layer !== 'art' && <PaperGrain id={id} width={w} height={h} opacity={0.05} />}
     </svg>
   )
 }

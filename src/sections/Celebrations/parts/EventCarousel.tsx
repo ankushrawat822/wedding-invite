@@ -6,7 +6,6 @@ import { Dots } from '../../../components/ui/Dots'
 import { ease } from '../../../lib/motion'
 import type { CelebrationEvent } from '../../../content/wedding'
 import { EventCard } from './EventCard'
-import { ThemePill } from './ThemePill'
 
 /** Gutter (as a fraction of the viewport) the first/last card keeps from the edge: ~54px at 390 (frames 14, 18). */
 const EDGE = 0.138
@@ -21,7 +20,7 @@ interface Props {
 
 /**
  * S5 carousel (docs/03, M10): cards ~65% of the viewport, 14px gap, middle cards centred, first/last edge-snapped with a
- * ~54px gutter, neighbours peek. Neighbours keep full size and opacity (frames 15–18 win over the docs). Below it: a cross-fading caption, the colour-theme pill, arrows and dots.
+ * ~54px gutter, neighbours peek. Neighbours keep full size and opacity (frames 15–18 win over the docs). Below it: a cross-fading caption, arrows and dots (colour-theme pill removed by owner).
  */
 export function EventCarousel({ events, onOpen, openId }: Props) {
   const reduce = useReducedMotion()
@@ -108,7 +107,7 @@ export function EventCarousel({ events, onOpen, openId }: Props) {
       </div>
 
       {/* caption under the carousel, cross-fades on select (150ms out / 250ms in, 6px rise) */}
-      <div className="mt-5 flex min-h-[112px] flex-col items-center" aria-live="polite">
+      <div className="mt-5 flex min-h-[56px] flex-col items-center" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active.id}
@@ -117,9 +116,10 @@ export function EventCarousel({ events, onOpen, openId }: Props) {
             animate={{ opacity: 1, y: 0, transition: { duration: 0.25, ease: ease.out } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
           >
-            <p className="font-display text-[18px] leading-tight text-ink">{active.name}</p>
+            <p className="text-balance px-6 text-center font-display text-[clamp(16px,4.8vw,18px)] leading-tight text-ink">
+              {active.name}
+            </p>
             <p className="mt-0.5 text-[14px] font-medium text-ink">{active.dateLabel}</p>
-            <ThemePill theme={active.theme} className="mt-3" />
           </motion.div>
         </AnimatePresence>
       </div>

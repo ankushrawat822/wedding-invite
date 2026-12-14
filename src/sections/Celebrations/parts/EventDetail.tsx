@@ -8,7 +8,6 @@ import { eventCalendarEvent, eventIcsFilename } from '../../../lib/calendar'
 import { ease } from '../../../lib/motion'
 import { wedding, type CelebrationEvent } from '../../../content/wedding'
 import { EventCard } from './EventCard'
-import { ThemePill } from './ThemePill'
 
 interface Props {
   event: CelebrationEvent | null
@@ -21,8 +20,8 @@ const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"]
 
 /**
  * Event detail sheet (M11): the tapped card zooms (shared layoutId, 420ms ease-in-out) into a centred modal over a
- * dimmed beige backdrop (fade 250ms, 6px blur). Shows the same art + full text, plus "Add to calendar" and the colour
- * theme. Closes with X, backdrop tap, swipe-down or Esc; traps focus; returns focus to the trigger; locks body scroll.
+ * dimmed beige backdrop (fade 250ms, 6px blur). Shows the same art + full text, plus "Add to calendar" (colour-theme
+ * pill removed by owner). Closes with X, backdrop tap, swipe-down or Esc; traps focus; returns focus to the trigger; locks body scroll.
  */
 export function EventDetail({ event, onClose, returnFocusTo }: Props) {
   const reduce = useReducedMotion()
@@ -126,7 +125,6 @@ export function EventDetail({ event, onClose, returnFocusTo }: Props) {
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
             >
               <AddToCalendar event={event} />
-              <ThemePill theme={event.theme} />
             </motion.div>
           </motion.div>
           <motion.button

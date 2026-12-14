@@ -1,0 +1,92 @@
+[
+  {
+    "src": "/art/custom/haldi/vine.webp",
+    "left": 37.778,
+    "top": -1.458,
+    "width": 63.889,
+    "rot": 1.4,
+    "d": 6.5,
+    "origin": "100% 0%"
+  },
+  {
+    "src": "/art/custom/haldi/umbrella.webp",
+    "left": 0.926,
+    "top": 61.458,
+    "width": 57.222,
+    "rot": 2.2,
+    "d": 5.2,
+    "origin": "70% 96%"
+  },
+  {
+    "src": "/art/custom/haldi/marigold-sprig.webp",
+    "left": 27.778,
+    "top": 93.49,
+    "width": 15.278,
+    "rot": 4,
+    "d": 3.8,
+    "delay": -1.2,
+    "origin": "50% 100%"
+  },
+  {
+    "src": "/art/custom/haldi/rosebud.webp",
+    "left": 79.63,
+    "top": 88.021,
+    "width": 8.148,
+    "rot": 4,
+    "d": 4.2,
+    "delay": -0.6,
+    "origin": "40% 100%"
+  },
+  {
+    "src": "/art/custom/haldi/leaf-sprig.webp",
+    "left": 90.741,
+    "top": 88.021,
+    "width": 8.981,
+    "rot": 5,
+    "d": 3.6,
+    "delay": -2,
+    "origin": "30% 100%"
+  },
+  {
+    "src": "/art/custom/haldi/petal-1.webp",
+    "left": 59.259,
+    "top": 76.563,
+    "width": 6.204,
+    "rot": 14,
+    "x": 10,
+    "y": -14,
+    "d": 4.6,
+    "origin": "50% 50%"
+  },
+  {
+    "src": "/art/custom/haldi/petal-2.webp",
+    "left": 38.889,
+    "top": 79.167,
+    "width": 5.185,
+    "rot": 18,
+    "x": -8,
+    "y": -12,
+    "d": 5.4,
+    "delay": -2.2,
+    "origin": "50% 50%"
+  },
+  {
+    "src": "/art/custom/haldi/petal-3.webp",
+    "left": 11.111,
+    "top": 57.813,
+    "width": 7.5,
+    "rot": 16,
+    "x": 12,
+    "y": 10,
+    "d": 6,
+    "delay": -3,
+    "origin": "50% 50%"
+  },
+  {
+    "glow": true,
+    "left": 33.4,
+    "top": 90.2,
+    "width": 5.5,
+    "d": 1.6
+  }
+]

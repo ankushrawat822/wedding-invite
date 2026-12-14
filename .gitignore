@@ -10,3 +10,6 @@ playwright-report
 .DS_Store
 qa/.results
 .cache
+
+# owner's original Gemini art (~18 MB): source for scripts/build-*-card.mjs, kept locally only
+art-src/

@@ -79,13 +79,14 @@ test('M1 · scroll closed → unroll → petals → popover → persisted', asyn
   await page.waitForTimeout(300)
   if ((await page.getByRole('menuitem').count()) !== 0) throw new Error('popover did not close')
 
-  // Open state persists for the session: reload → already open, no petals.
+  // Owner decision: every reload starts closed again.
   await page.reload()
   await page.evaluate(() => document.fonts.ready)
   await toSection(page, 'scroll-invite')
   await page.waitForTimeout(400)
-  if ((await page.locator('canvas').count()) !== 0) throw new Error('petals replayed on reload')
-  await page.screenshot({ path: `${OUT}/m1-scroll-restored.png` })
+  if (!(await page.getByText(/tap the scroll to open/i).isVisible()))
+    throw new Error('scroll not closed after reload')
+  await page.screenshot({ path: `${OUT}/m1-scroll-reloaded-closed.png` })
 
   if (errors.length) throw new Error(`console errors: ${errors.join(' | ')}`)
 })
@@ -133,7 +134,7 @@ test('MA · hero + blessings with vector art in place', async ({ page }) => {
   await page.screenshot({ path: `${OUT}/ma-blessings.png` })
 })
 
-test('hero: mantra → Ganesha → video → scene fits at 390x844 and 320x568, nothing overflows', async ({
+test('hero: mantra → Ganesha → scene fits at 390x844 and 320x568, nothing overflows', async ({
   page,
 }) => {
   mkdirSync(OUT, { recursive: true })
@@ -150,25 +151,18 @@ test('hero: mantra → Ganesha → video → scene fits at 390x844 and 320x568, 
       const q = (s: string) => document.querySelector(s)!.getBoundingClientRect()
       const title = q('#hero-title')
       const gan = q('[data-art="hero.ganesha"], img[alt*="Ganesha"]')
-      const vid = q('[data-hero-video]')
       return {
         cardH: card.height,
         titleBottom: title.bottom - card.top,
         ganTop: gan.top - card.top,
         ganBottom: gan.bottom - card.top,
-        vidTop: vid.top - card.top,
-        vidBottom: vid.bottom - card.top,
-        vidLeft: vid.left - card.left,
-        vidRight: card.right - vid.right,
         overflowX: document.documentElement.scrollWidth - innerWidth,
       }
     })
     if (m.overflowX > 0) throw new Error(`${name}: overflow ${m.overflowX}px`)
-    if (!(m.titleBottom <= m.ganTop + 4 && m.ganBottom <= m.vidTop + 12))
+    if (!(m.titleBottom <= m.ganTop + 4))
       throw new Error(`${name}: order broken ${JSON.stringify(m)}`)
-    if (m.vidLeft < 0 || m.vidRight < 0) throw new Error(`${name}: video outside card`)
-    if (w === 390 && m.vidBottom > h - 28 + 4)
-      throw new Error(`${name}: video not on first screen ${JSON.stringify(m)}`)
+    if (m.ganBottom > m.cardH) throw new Error(`${name}: Ganesha outside card ${JSON.stringify(m)}`)
     console.log(name, JSON.stringify(m))
     await page.screenshot({ path: `${OUT}/${name}.png` })
   }
@@ -236,7 +230,8 @@ async function serveTestVideo(page: Page) {
   )
 }
 
-test('hero video: autoplays muted in view, pauses out of view, sound toggle, play button', async ({
+// Video slot removed from the hero by owner (2026-12-14).
+test.skip('hero video: autoplays muted in view, pauses out of view, sound toggle, play button', async ({
   page,
 }) => {
   const errors: string[] = []
@@ -282,7 +277,7 @@ test('hero video: autoplays muted in view, pauses out of view, sound toggle, pla
   if (errors.length) throw new Error(`errors: ${errors.join(' | ')}`)
 })
 
-test('hero video: reduced motion does not autoplay and shows the play button', async ({
+test.skip('hero video: reduced motion does not autoplay and shows the play button', async ({
   browser,
 }) => {
   const ctx = await browser.newContext({
@@ -439,25 +434,27 @@ test('M3 · celebrations carousel: geometry, sync, arrows/dots, swipe, keyboard'
     ),
   )
   if (Math.abs(hs[0]! - hs[1]!) > 0.5) throw new Error(`neighbour height differs ${hs.join(',')}`)
-  // arrows + caption/pill sync
+  // arrows + caption sync (colour-theme pill removed by owner)
   await next.click()
   await page.waitForTimeout(900)
-  if (!(await caption.innerText()).includes('SANGEET'))
-    throw new Error('caption not Sangeet after next')
-  if (!(await caption.innerText()).includes('Jewel tones')) throw new Error('theme pill not synced')
+  if (!(await caption.innerText()).includes('HALDI'))
+    throw new Error('caption not Haldi after next')
   await page.screenshot({ path: `${OUT}/m3-celebrations-1.png` })
 
   // dots + selected state
   await page.getByRole('tab', { name: /celebration 3/i }).click()
   await page.waitForTimeout(900)
-  if (!(await caption.innerText()).includes('HALDI')) throw new Error('dot 3 did not select Haldi')
+  if (!(await caption.innerText()).includes('SANGEET'))
+    throw new Error('dot 3 did not select Sangeet')
   if (
     (await page.getByRole('tab', { name: /celebration 3/i }).getAttribute('aria-selected')) !==
     'true'
   )
     throw new Error('dot not selected')
 
-  // last slide: next disabled, right edge gutter mirrors the left
+  // last slide (5 · Reception): next disabled, right edge gutter mirrors the left
+  await page.getByRole('tab', { name: /celebration 4/i }).click()
+  await page.waitForTimeout(900)
   await next.click()
   await page.waitForTimeout(900)
   if (!(await next.isDisabled())) throw new Error('next should be disabled on the last slide')
@@ -478,8 +475,8 @@ test('M3 · celebrations carousel: geometry, sync, arrows/dots, swipe, keyboard'
   await page.mouse.move(box.x + 300, box.y + 200, { steps: 8 })
   await page.mouse.up()
   await page.waitForTimeout(900)
-  if (!(await caption.innerText()).includes('HALDI'))
-    throw new Error('swipe right did not go back to Haldi')
+  if (!(await caption.innerText()).includes('SHUBH VIVAH'))
+    throw new Error('swipe right did not go back to Shubh Vivah')
 
   // keyboard
   await page.locator('[aria-roledescription="carousel"]').focus()
@@ -508,10 +505,8 @@ test('M3 · event detail sheet: open/close (X, backdrop, Esc), calendar, focus, 
       throw new Error('body not locked')
     await page.waitForTimeout(700)
     if (how === 'x') await page.screenshot({ path: `${OUT}/m3-sheet.png` })
-    if (!(await dialog.locator('article').innerText()).includes('MEHNDI'))
+    if (!(await dialog.locator('article').innerText()).includes('MEHENDI'))
       throw new Error('sheet card text missing')
-    if (!(await dialog.innerText()).includes('Shades of green'))
-      throw new Error('theme pill missing in sheet')
     if (how === 'x') await page.getByRole('button', { name: 'Close' }).click()
     if (how === 'backdrop') await page.mouse.click(8, 400)
     if (how === 'esc') await page.keyboard.press('Escape')

@@ -5,12 +5,13 @@ import { useInView } from '../../hooks/useInView'
 import { wedding } from '../../content/wedding'
 import { HangingStrings } from './parts/HangingStrings'
 import { HeroText } from './parts/HeroText'
-import { HeroVideo } from './parts/HeroVideo'
 
 /**
- * S1 · Ganesha invocation. Order top → bottom: mantra + shloka → Ganesha (floats) → video slot →
- * palace/peacock scene (sits partly behind/below the video). Layers back→front: bg, arch frame,
- * palace scene, hanging marigold strings + bells (sway), content.
+ * S1 · Ganesha invocation. Order top → bottom: mantra + shloka → Ganesha (floats).
+ * Owner art (public/art/custom): the bg already contains the gold arch AND the bottom scene (domes, peacocks,
+ * trees), so hero.frame / hero.palaceScene are not drawn.
+ * Video slot removed by owner; parts/HeroVideo.tsx is kept for the /?art gallery.
+ * Layers back→front: bg, hanging marigold strings + bells (sway), content.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -24,22 +25,18 @@ export function Hero() {
     >
       <Art
         name="hero.bg"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full object-cover"
         style={{ aspectRatio: 'auto' }}
       />
-      <Art
-        name="hero.frame"
-        className="absolute inset-0 h-full w-full"
-        style={{ aspectRatio: 'auto' }}
-      />
-      <Art name="hero.palaceScene" className="absolute -left-[9%] bottom-0 w-[118%] max-w-none" />
       <HangingStrings />
-      <div className="relative z-10 flex min-h-[inherit] flex-col items-center pb-7">
+      <div className="relative z-10 flex min-h-[inherit] flex-col items-center pb-[30svh]">
         <HeroText />
-        <div className="float mt-1.5 w-[66%]">
-          <Art name="hero.ganesha" alt={wedding.hero.ganeshaAlt} className="w-full" />
+        <div className="flex flex-1 items-center">
+          {/* width capped by screen height so short phones keep the bottom scene clear */}
+          <div className="float mx-auto w-[min(64%,30svh)]">
+            <Art name="hero.ganesha" alt={wedding.hero.ganeshaAlt} className="w-full" />
+          </div>
         </div>
-        <HeroVideo className="mt-0.5 w-[70%] min-[360px]:w-[78%]" />
       </div>
     </SectionCard>
   )

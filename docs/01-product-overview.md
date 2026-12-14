@@ -17,9 +17,9 @@ Primary device: phones (portrait). Secondary: desktop (centered phone-width colu
 | 3 | **Blessings** | Cream card, hanging latkans, lotuses at bottom | Reveal on scroll |
 | 4 | **Family Invitation** | Cream card, florals top-left & right | Reveal on scroll |
 | 5 | **The Celebrations** | Directly on beige page bg | Swipeable 4-card event carousel (Mehndi, Sangeet, Haldi, Shubh Vivah) with colour-theme pills; tap card → opens event detail |
-| 6 | **Pre-Wedding Shoot** | Directly on beige page bg | Swipeable photo carousel with arrows + dots; tap photo → fullscreen lightbox "PRE-WEDDING · 4 / 6" |
+| 6 | ~~**Pre-Wedding Shoot**~~ **REMOVED by owner (2026-12-14)** | Directly on beige page bg | Swipeable photo carousel with arrows + dots; tap photo → fullscreen lightbox "PRE-WEDDING · 4 / 6" |
 | 7 | **Send Your Wishes** | Cream card, floral top-left | Name + message form → "Sending…" → success tick; wish appears at top of the wishes wall |
-| 8 | **Share Your Photos** | Cream card, florals top-right, lotuses bottom | Tap/drop to upload; thumbnails with green ticks; "✓ 6 photos added to the wedding album" |
+| 8 | ~~**Share Your Photos**~~ **REMOVED by owner (2026-12-14)** | Cream card, florals top-right, lotuses bottom | Tap/drop to upload; thumbnails with green ticks; "✓ 6 photos added to the wedding album" |
 | 9 | **RSVP** | Cream card, florals | Contact names + phone numbers (tap to call) |
 | 10 | **The Venue** | Cream card, floral vine right, still-life illustration bottom | "Open in Google Maps" pill → opens maps |
 

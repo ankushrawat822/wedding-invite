@@ -36,6 +36,18 @@ generate raster art. It builds the site with **placeholders** and wires real fil
 | hero.frame | `hero-arch-frame.webp` | 1080×2340 | yes | S1 | Thin cream scalloped arch frame inset |
 | hero.marigold | `marigold-string.webp` | 160×900 | yes | S1 | Reused ×6 (3 per side), different heights; longest on the outer edge |
 | hero.bell | `brass-bell.webp` | 220×420 | yes | S1 | Reused ×6, one hanging from the end of each marigold string; length varies via CSS |
+> **Owner art source files** live in `art-src/gemini/` (git-ignored, local only, ~18 MB; not deployed). The site
+> uses only the processed WebPs in `public/art/custom/`; the originals are needed only to re-run the build scripts.
+>
+> **Owner art (2026-12-14):** hero.bg and hero.ganesha use the owner's Gemini PNGs from `art-src/gemini/`, processed
+> (Ganesha's watermark removed) by `node scripts/process-custom-art.mjs` into `public/art/custom/` and wired via `src` in
+> `assets.ts`. The bg contains the gold arch and the whole bottom scene (domes, peacocks, trees), so hero.frame and
+> hero.palaceScene are no longer drawn on the page.
+> events.haldi is composed from the owner's sprite sheet `art-src/gemini/haldi art.png` by
+> `node scripts/build-haldi-card.mjs` → `public/art/custom/event-haldi.webp` (text zone left clear).
+> events.sangeet: night card from `sangeet_art.png` (`node scripts/build-sangeet-card.mjs`). events.shubhVivah: corner layout (banana tree, toran, kalash + lamp)
+> lifted from the owner's mock-up `vivah_page.png` (`node scripts/build-vivah-card.mjs`, static).
+
 | hero.ganesha | `ganesha-lotus.webp` | 900×900 | yes | S1 | Centre |
 | hero.palaceScene | `palace-peacock-scene.webp` | 1080×700 | yes | S1 | Bottom, full width |
 | florals.peonyTopLeft | `peony-cluster-a.webp` | 900×700 | yes | S2, S7 (mirrored in S8/S9 via CSS `scaleX(-1)`) | Top corner |

@@ -6,10 +6,13 @@ import { useInView } from '../../hooks/useInView'
 import { wedding } from '../../content/wedding'
 import { useRef } from 'react'
 
-/** Two hanging latkans: x ≈ 73% / 85% of the card (frame 12); the long one reaches ~45–50% of the card height. */
+/**
+ * Two hanging latkans: x ≈ 73% / 85% of the card (frame 12). Owner decision: shortened (was 330/205) so the
+ * names can sit nearer the vertical centre of the card, above the lotus row.
+ */
 const latkans = [
-  { left: '73.5%', length: 330, period: 3.9, delay: -0.8 },
-  { left: '85%', length: 205, period: 3.3, delay: -2.1 },
+  { left: '73.5%', length: 200, period: 3.9, delay: -0.8 },
+  { left: '85%', length: 130, period: 3.3, delay: -2.1 },
 ]
 
 const name =
@@ -53,7 +56,7 @@ export function Blessings() {
           </div>
         ))}
         <ArtReveal name="florals.lotusRow" className="absolute inset-x-0 bottom-0 z-0" />
-        <div className="relative z-10 flex flex-col items-center px-7 pt-[368px] text-center">
+        <div className="relative z-10 flex flex-col items-center px-7 pt-[232px] text-center">
           <RevealItem>
             <p
               id="blessings-lead"

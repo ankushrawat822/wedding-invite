@@ -129,6 +129,33 @@
     transform: translateY(-6px);
   }
 }
+/* animated event cards (CardLayers): gentle back-and-forth around the piece's own pivot */
+@keyframes card-move {
+  from {
+    transform: translate(calc(var(--m-x) * -1), calc(var(--m-y) * -1))
+      rotate(calc(var(--m-rot) * -1));
+    opacity: var(--m-op, 1);
+  }
+  to {
+    transform: translate(var(--m-x), var(--m-y)) rotate(var(--m-rot));
+    opacity: 1;
+  }
+}
+@keyframes card-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  35% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  60% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+}
 @keyframes cluster-in {
   from {
     opacity: 0;
@@ -178,12 +205,26 @@
 .breathe {
   animation: breathe 2.4s ease-in-out infinite;
 }
-/* Pause sway/float while the section is off-screen. */
+.card-move {
+  will-change: transform;
+  animation: card-move var(--m-d, 5s) ease-in-out var(--m-delay, 0s) infinite alternate;
+}
+.card-glow {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 196, 80, 0.75), rgba(255, 170, 40, 0) 65%);
+  mix-blend-mode: screen;
+  animation: card-glow var(--m-d, 1.6s) ease-in-out var(--m-delay, 0s) infinite;
+}
+/* Pause sway/float/card motion while the section is off-screen. */
+.is-paused .card-move,
+.is-paused .card-glow,
 .is-paused .sway,
 .is-paused .float {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
+  .card-move,
+  .card-glow,
   .sway,
   .float,
   .dot-pulse,

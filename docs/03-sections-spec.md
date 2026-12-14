@@ -31,7 +31,7 @@ Layers, back to front:
 5. **Ganesha on a pink lotus** (`art.hero.ganesha`, original art, 900×900): **in flow** directly under the shloka, centred,
    **~60% of the card width** (floats, M3). Traditional iconography: four arms (goad, noose, abhaya blessing palm, modak), tiered jewelled
    crown, green prabhavali, **Ekadanta — his right tusk (viewer's left) is the broken one**, serene downcast eyes, padmasana on a lotus.
-6. **Video slot** (NEW — not in the reference; owner addition) directly **below Ganesha**: `<HeroVideo>`, **78% of the card width**, aspect
+6. ~~**Video slot**~~ **REMOVED by owner (2026-12-14)** — not rendered on the page; `HeroVideo` is kept only for the `/?art` gallery. Former spec: directly **below Ganesha**: `<HeroVideo>`, **78% of the card width**, aspect
    from `hero.video.aspectRatio` (default 16:9). Frame = cream inner mat (6px) + thin antique-gold gradient border (1.5px) + soft shadow;
    silhouette `'rounded'` (default, 12px radius) or `'arch'` (soft Mughal arch top) via `hero.video.frame`.
    - **No `src` → placeholder poster:** cream→sage radial wash, thin inset gold line, gold play circle, italic caption
@@ -95,8 +95,8 @@ Cream card, full-screen height.
   - Apple/Outlook → download a generated `.ics` (`text/calendar`, filename `{slug}-wedding.ics`). It includes
     a `VALARM` reminder **1 day before**. Title "{Groom} & {Bride}'s Wedding", 7:00 pm–11:30 pm IST, location =
     venue. Frame 11 shows how iOS presents it natively — don't build that sheet yourself.
-- Once the scroll is open, it stays open for the session (`sessionStorage`). Returning to the section doesn't
-  re-close it.
+- **Owner decision (2026-12-14):** every page load/reload starts with the scroll closed ("Tap the scroll to open").
+  Once opened it stays open while the guest is on the page; scrolling away and back doesn't re-close it.
 
 ---
 
@@ -164,14 +164,12 @@ On the beige page (no card). Header, centred, padding-top 40px:
     - Shubh Vivah: hanging **brass bell strings** at the top-left; a **still-life of carved wooden stools, potted flowers, a brass urli, a brass elephant and lamps** across the bottom.
 - **Below the carousel** (in sync with the active slide, cross-fades on change):
   - Event name (Cinzel 18px), then "20 Feb, 11:00 am" (Cormorant 14px)
-  - **Colour-theme pill:** 3 overlapping 16px swatch circles (−5px overlap, 1.5px paper ring) + two stacked lines:
-    "COLOUR THEME" (8px, .25em, gold) and the italic label "Shades of green" (13px).
-- **Controls:** chevron arrows (30px circles) with dots between them, centred under the pill. The left arrow is
+  - ~~Colour-theme pill~~ **REMOVED by owner (2026-12-14)** — no colour theme anywhere (caption, sheet, data).
+- **Controls:** chevron arrows (30px circles) with dots between them, centred under the caption. The left arrow is
   disabled on the first slide and the right on the last.
 - **Tap a card → Event detail sheet:** the card zooms to a centred modal (shared-layout animation, ~420ms) on a
   dimmed beige backdrop (`rgba(228,214,188,.85)` + 6px backdrop blur). The modal shows the same card art
-  at ~92% width with full text, plus 2 pills under it: "Add to calendar" (same popover as S2, for this event) and
-  the colour theme. It closes with X, backdrop tap, swipe-down or Esc.
+  at ~92% width with full text, plus one pill under it: "Add to calendar" (same popover as S2, for this event). It closes with X, backdrop tap, swipe-down or Esc.
 
 ---
 

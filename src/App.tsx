@@ -5,9 +5,7 @@ import { ScrollInvite } from './sections/ScrollInvite/ScrollInvite'
 import { Blessings } from './sections/Blessings/Blessings'
 import { FamilyInvite } from './sections/FamilyInvite/FamilyInvite'
 import { Celebrations } from './sections/Celebrations/Celebrations'
-import { PreWedding } from './sections/PreWedding/PreWedding'
 import { Wishes } from './sections/Wishes/Wishes'
-import { SharePhotos } from './sections/SharePhotos/SharePhotos'
 import { Rsvp } from './sections/Rsvp/Rsvp'
 import { Venue } from './sections/Venue/Venue'
 
@@ -43,15 +41,15 @@ export default function App() {
   }
 
   return (
+    // Owner decision (2026-12-14): Pre-wedding shoot and Share your photos are not shown
+    // (code kept in src/sections/PreWedding and src/sections/SharePhotos to restore later).
     <main className="column flex flex-col gap-3.5 pb-6 pt-3">
       <Hero />
       <ScrollInvite />
       <Blessings />
       <FamilyInvite />
       <Celebrations />
-      <PreWedding />
       <Wishes />
-      <SharePhotos />
       <Rsvp />
       <Venue />
     </main>

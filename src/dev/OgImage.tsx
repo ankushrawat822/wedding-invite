@@ -44,11 +44,11 @@ export function OgImage() {
           className="mt-[22px] font-display font-normal"
           style={{ fontSize: 66, lineHeight: 1.05, letterSpacing: '0.01em' }}
         >
-          {couple.groom.first}
+          {couple.bride.first}
           <span className="mx-[14px] text-gold" style={{ fontSize: 44 }}>
             &amp;
           </span>
-          {couple.bride.first}
+          {couple.groom.first}
         </h1>
         <div
           className="mt-[26px] border border-paper-line bg-paper-2/90 font-medium"
